@@ -1,0 +1,3 @@
+<img src="{{ .Destination | safeURL }}" alt="{{ .Text | plainify }}"
+  {{- with .Title }} title="{{ . }}"{{ end }}
+  loading="lazy" decoding="async">

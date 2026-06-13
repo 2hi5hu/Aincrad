@@ -1,0 +1,7 @@
+.DS_Store
+Thumbs.db
+
+# Hugo build artifacts
+/exampleSite/public/
+/exampleSite/resources/
+/exampleSite/.hugo_build.lock

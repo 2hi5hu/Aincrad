@@ -1,0 +1,34 @@
+{{ define "main" }}
+<div class="container">
+  <header class="list-header" data-reveal>
+    <span class="list-eyebrow">{{ .Params.eyebrow | default .Site.Params.linksEyebrow | default "// links" }}</span>
+    <h1 class="list-title">{{ .Title }}</h1>
+  </header>
+  {{ with hugo.Data.links }}
+  {{ range .list }}
+  <section class="links-section">
+    <h2 class="links-group-title">{{ .group }}</h2>
+    <div class="links-grid">
+      {{ range .items }}
+      <a href="{{ .url | safeURL }}" class="link-card" target="_blank" rel="noopener">
+        {{ with .image }}<img class="link-bg" src="{{ . }}" alt="" loading="lazy" decoding="async">{{ end }}
+        <div class="link-body">
+          <div class="link-header">
+            <span class="link-name">{{ .name }}</span>
+            {{ with .tag }}<span class="link-tag">{{ . }}</span>{{ end }}
+          </div>
+          {{ with .desc }}<span class="link-desc">{{ . }}</span>{{ end }}
+        </div>
+      </a>
+      {{ end }}
+    </div>
+  </section>
+  {{ end }}
+  {{ end }}
+</div>
+{{ end }}
+
+{{ define "styles" }}
+{{ $links := resources.Get "css/links.css" }}
+<link rel="stylesheet" href="{{ $links.RelPermalink }}">
+{{ end }}

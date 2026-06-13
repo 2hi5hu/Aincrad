@@ -1,0 +1,86 @@
+/* === Post Terminal Window ===
+   把文章正文包进一个终端窗口框:顶部命令行(cat 文件名) + 框内正文。
+   与 .post-content / .toc-sidebar / .encrypt-container 协同,不影响 encrypt.js 的选择器。 */
+
+/* 终端框沿用全局 .container 宽度(--container-width),与其他页面保持一致。
+   框内正文因边框+内边距比纯文章页略窄,属框的设计代价。 */
+
+/* 终端窗口外框 */
+.post-terminal {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    background: color-mix(in srgb, var(--surface-1) 38%, transparent);
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+/* 顶部独立标题栏:红黄绿圆点 + 标题(与 about 页 .abt-bar 一致) */
+.post-terminal-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 0.95rem;
+    border-bottom: 1px solid var(--line);
+    background: color-mix(in srgb, var(--surface-1) 62%, transparent);
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+.pt-dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+.pt-dot-r { background: #ff5f57; }
+.pt-dot-y { background: #febc2e; }
+.pt-dot-g { background: #28c840; }
+.pt-bar-title { margin-left: 0.6rem; font-size: 0.74rem; color: var(--mid); }
+
+/* 框内正文容器:内边距;正文本身沿用 .post-content 既有样式 */
+.post-terminal-body {
+    padding: 1.6rem 1.8rem 2rem;
+}
+
+/* 命令行:置于正文上方(与 about 页 .abt-line 一致) */
+.pt-cmdline {
+    margin: 0 0 1.2rem;
+    font-family: var(--font-mono);
+    font-size: 0.86rem;
+    color: var(--text);
+    white-space: nowrap;
+    overflow-x: auto;
+}
+.pt-cmdline::-webkit-scrollbar { height: 0; }
+.pt-prompt { color: var(--accent); font-weight: 600; }
+.pt-c { color: var(--mid); }
+.pt-path { color: var(--accent-2); }
+.pt-cmd { color: var(--text); }
+.pt-cursor {
+    display: inline-block;
+    color: var(--accent);
+    margin-left: 0.1em;
+    animation: ptBlink 1.1s steps(1) infinite;
+}
+@keyframes ptBlink { 0%, 50% { opacity: 1; } 50.01%, 100% { opacity: 0; } }
+.post-terminal.is-done .pt-cursor { display: none; }
+
+/* 命令敲完后,正文整体淡入(与 about 页 .abt-out 一致) */
+.pt-out {
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+}
+.post-terminal.is-revealed .pt-out {
+    opacity: 1;
+    transform: none;
+}
+
+/* 框内首个标题去掉顶部外边距 */
+.post-terminal-body .post-content > :first-child {
+    margin-top: 0;
+}
+
+@media (max-width: 640px) {
+    .post-terminal-body {
+        padding: 1.2rem 1.1rem 1.5rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pt-cursor { animation: none; }
+    .pt-out { opacity: 1; transform: none; }
+}

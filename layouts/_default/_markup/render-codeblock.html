@@ -1,0 +1,9 @@
+{{- $result := transform.HighlightCodeBlock . -}}
+{{- $filename := index .Options "filename" | default "" -}}
+{{- if $filename -}}
+<div class="highlight" data-filename="{{ $filename }}">
+  {{- $result.Inner -}}
+</div>
+{{- else -}}
+{{- $result.Wrapped -}}
+{{- end -}}

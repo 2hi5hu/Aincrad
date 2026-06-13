@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="{{ .Site.Language.Locale | default "en" }}" data-scene="sunny">
+<head>
+  <script>
+    (function(){var s=localStorage.getItem('scene');if(s==='rainy'){s='night';localStorage.setItem('scene',s);var p=localStorage.getItem('particle-preset-rainy');if(p){localStorage.setItem('particle-preset-night',p);localStorage.removeItem('particle-preset-rainy')}}if(localStorage.getItem('particle-preset-sunny')==='leaf')localStorage.setItem('particle-preset-sunny','end');if(s==='night'||s==='sunny')document.documentElement.setAttribute('data-scene',s)})();
+  </script>
+  {{- partial "head.html" . -}}
+  {{- block "styles" . }}{{ end -}}
+  <noscript><style>[data-reveal]{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body>
+  {{- partial "header.html" . -}}
+
+  <div class="scene-layer" id="scene-layer"></div>
+  <div class="scene-glow"></div>
+
+  <main class="site-main">
+    {{- block "main" . }}{{ end -}}
+  </main>
+
+  {{- partial "footer.html" . -}}
+
+  <script>
+  window.__basePath = '{{ site.Home.RelPermalink }}';
+  window.__themeConfig = {
+    particleCount: {{ .Site.Params.night.particleCount | default 60 }},
+    particleCountMobile: {{ .Site.Params.night.particleCountMobile | default 30 }},
+    particleColor: {{ .Site.Params.night.particleColor | default "80,200,255" }},
+    particlePreset: {{ .Site.Params.night.particlePreset | default "default" }},
+    sunnyParticlePreset: {{ .Site.Params.sunny.particlePreset | default "sakura" }},
+    sunnyBgImage: {{ .Site.Params.sunnyBgImage | default "" }},
+    searchMax: {{ .Site.Params.maxSearchResults | default 10 }},
+    noResults: {{ .Site.Params.noResultsText | default "No results found." }},
+    encryptHint: {{ .Site.Params.encryptHint | default "This content is encrypted. Please enter the password." }},
+    encryptBtn: {{ .Site.Params.encryptBtn | default "Unlock" }},
+    encryptError: {{ .Site.Params.encryptError | default "Wrong password" }},
+    encryptPlaceholder: {{ .Site.Params.encryptPlaceholder | default "Password" }},
+    musicFile: {{ with .Site.Params.musicFile }}{{ . | relURL }}{{ else }}null{{ end }},
+    musicVolume: {{ .Site.Params.musicVolume | default 0.6 }}
+  };
+  </script>
+  {{ $scene := resources.Get "js/scene.js" }}
+  {{ $sunny := resources.Get "js/sunny.js" }}
+  {{ $night := resources.Get "js/night.js" }}
+  {{ $search := resources.Get "js/search.js" }}
+  {{ $header := resources.Get "js/header.js" }}
+  <script src="{{ $scene.RelPermalink }}"></script>
+  <script src="{{ $sunny.RelPermalink }}"></script>
+  <script src="{{ $night.RelPermalink }}"></script>
+  <script src="{{ $header.RelPermalink }}"></script>
+  {{ $reveal := resources.Get "js/reveal.js" }}
+  <script src="{{ $reveal.RelPermalink }}"></script>
+  {{ $postEnhance := resources.Get "js/post-enhance.js" }}
+  <script src="{{ $postEnhance.RelPermalink }}"></script>
+  {{ $particlePicker := resources.Get "js/particle-picker.js" }}
+  <script src="{{ $particlePicker.RelPermalink }}"></script>
+  {{ $intro := resources.Get "js/intro.js" }}
+  <script src="{{ $intro.RelPermalink }}"></script>
+  {{ $backToTop := resources.Get "js/back-to-top.js" }}
+  <script src="{{ $backToTop.RelPermalink }}"></script>
+  <script src="{{ $search.RelPermalink }}"></script>
+  {{ $archive := resources.Get "js/archive.js" }}
+  <script src="{{ $archive.RelPermalink }}"></script>
+  {{ $encrypt := resources.Get "js/encrypt.js" }}
+  <script src="{{ $encrypt.RelPermalink }}"></script>
+  {{ $zoom := resources.Get "js/zoom.js" }}
+  <script src="{{ $zoom.RelPermalink }}"></script>
+  {{ $toc := resources.Get "js/toc.js" }}
+  <script src="{{ $toc.RelPermalink }}"></script>
+  {{ $postTerminal := resources.Get "js/post-terminal.js" }}
+  <script src="{{ $postTerminal.RelPermalink }}"></script>
+  {{ $about := resources.Get "js/about.js" }}
+  <script src="{{ $about.RelPermalink }}"></script>
+  {{ $flip := resources.Get "js/flip.js" }}
+  <script src="{{ $flip.RelPermalink }}"></script>
+  {{ $interests := resources.Get "js/interests.js" }}
+  <script src="{{ $interests.RelPermalink }}"></script>
+  {{ with .Site.Params.musicFile }}
+  {{ $musicPlayer := resources.Get "js/music-player.js" }}
+  <script src="{{ $musicPlayer.RelPermalink }}"></script>
+  {{ end }}
+  {{ with .Site.Params.waline }}
+  <meta name="waline-server" content="{{ .serverURL }}">
+  {{ $walineInit := resources.Get "js/waline-init.js" }}
+  <script type="module" src="{{ $walineInit.RelPermalink }}"></script>
+  {{ end }}
+</body>
+</html>

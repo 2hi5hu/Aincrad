@@ -1,0 +1,782 @@
+/* === Registered Custom Properties (enables smooth color transitions) === */
+@property --bg {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: #06070d;
+}
+@property --text {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: #e4e7ee;
+}
+@property --mid {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: #7a8499;
+}
+@property --line {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: #1e2330;
+}
+@property --accent {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: #00d9ff;
+}
+@property --accent-2 {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: #b66dff;
+}
+@property --surface-1 {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: #0d1018;
+}
+@property --surface-2 {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: #141823;
+}
+
+/* === Scene Palettes ===
+   Cyber-tech aesthetic: cyan (#00d9ff) primary + violet (#b66dff) secondary.
+   Sunny = high-contrast cool light; Night = deep void with neon accents. */
+[data-scene="sunny"] {
+    --bg: #fafbfc;
+    --bg-translucent: rgba(250, 251, 252, 0.6);
+    --surface-1: #f2f4f8;
+    --surface-2: #e8ecf2;
+    --text: #0a0e14;
+    --mid: #6b7280;
+    --line: #d8dde6;
+    --accent: #0099b8;
+    --accent-2: #8b5cf6;
+    --neon-glow: rgba(0, 153, 184, 0.25);
+    --neon-glow-2: rgba(139, 92, 246, 0.22);
+    --grid-line: rgba(10, 14, 20, 0.035);
+    --grid-size: var(--grid-cell, 28px);
+    --grad-text: linear-gradient(110deg, #0099b8 0%, #8b5cf6 100%);
+    background-color: var(--bg);
+    background-image:
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+        var(--sunny-bg-image, none);
+    background-size: var(--grid-size) var(--grid-size), var(--grid-size) var(--grid-size), cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+[data-scene="sunny"] body {
+    background-color: var(--bg-translucent, var(--bg));
+}
+
+[data-scene="night"] {
+    --bg: #06070d;
+    --bg-solid: #06070d;
+    --bg-translucent: rgba(6, 7, 13, 0.6);
+    --surface-1: #0d1018;
+    --surface-2: #141823;
+    --text: #e4e7ee;
+    --mid: #7a8499;
+    --line: #1e2330;
+    --accent: #00d9ff;
+    --accent-2: #b66dff;
+    --neon-glow: rgba(0, 217, 255, 0.4);
+    --neon-glow-2: rgba(182, 109, 255, 0.4);
+    --grid-line: rgba(255, 255, 255, 0.028);
+    --grid-size: var(--grid-cell, 28px);
+    --grad-text: linear-gradient(110deg, #00d9ff 0%, #b66dff 100%);
+    background-color: var(--bg);
+    background-image:
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+        var(--night-bg-image, none);
+    background-size: var(--grid-size) var(--grid-size), var(--grid-size) var(--grid-size), cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+[data-scene="night"] body {
+    background-color: var(--bg-translucent, var(--bg));
+}
+
+/* === Transition === */
+html {
+    transition:
+        --bg 0.3s ease,
+        --text 0.3s ease,
+        --mid 0.3s ease,
+        --line 0.3s ease,
+        --accent 0.3s ease,
+        --accent-2 0.3s ease,
+        --surface-1 0.3s ease,
+        --surface-2 0.3s ease;
+}
+
+/* === Reset === */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* === Font Stack ===
+   --font-display  bold titles / hero / year badges
+   --font-body     normal reading content (sans, restrained)
+   --font-mono     code, numbers, kbd, dates */
+:root {
+    --font-display: "Space Grotesk", "HarmonyOS Sans SC", "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-body:    "Inter", "HarmonyOS Sans SC", "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --font-mono:    "JetBrains Mono", "SF Mono", "Cascadia Code", "Fira Code", "Menlo", "Consolas", monospace;
+    --container-width: 950px;
+}
+
+/* === Base === */
+html {
+    scroll-behavior: smooth;
+    font-size: var(--base-font-size, 16px);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-y: scroll;
+    scrollbar-gutter: stable;
+}
+
+body {
+    font-family: var(--font-family, var(--font-body));
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease;
+}
+
+/* === Typography === */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--text);
+    letter-spacing: -0.02em;
+}
+
+h1 {
+    font-size: clamp(1.85rem, 3vw, 2.4rem);
+    margin-bottom: 0.6em;
+    letter-spacing: -0.035em;
+}
+h2 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5em;
+    letter-spacing: -0.025em;
+}
+h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.4em;
+    letter-spacing: -0.02em;
+}
+
+p {
+    margin-bottom: 1.2em;
+    color: var(--text);
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+    transition: color 0.2s ease, text-shadow 0.2s ease;
+}
+
+a:hover {
+    color: var(--accent);
+    text-shadow: 0 0 12px var(--neon-glow);
+}
+
+code {
+    font-family: var(--code-font-family, var(--font-mono));
+    font-size: 0.85em;
+    background: var(--surface-2);
+    color: var(--accent);
+    padding: 0.15em 0.45em;
+    border-radius: 4px;
+    border: 1px solid var(--line);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+pre {
+    border-radius: 6px;
+    overflow-x: auto;
+    margin-bottom: 1.5em;
+    line-height: 1.6;
+    transition: background-color 0.3s ease;
+}
+
+pre code {
+    background: none;
+    padding: 0;
+    font-size: 0.82rem;
+    border-radius: 0;
+}
+
+/* Hugo Chroma highlight wrapper */
+.highlight {
+    margin-bottom: 1.5em;
+    position: relative;
+}
+
+.highlight pre {
+    margin: 0;
+    padding: 1em 1.2em;
+}
+
+.chroma {
+    background: var(--surface-2) !important;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 1em 1.2em;
+    overflow-x: auto;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Standalone pre (no Chroma wrapper) */
+pre:not(.chroma) {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 1em 1.2em;
+}
+
+/* Inline code inside code blocks should not get the inline color treatment */
+pre code,
+.chroma code {
+    color: inherit;
+    border: none;
+}
+
+blockquote {
+    border-left: 3px solid var(--accent);
+    background: var(--surface-1);
+    padding: 0.8em 1em 0.8em 1.2em;
+    margin: 1.2em 0;
+    color: var(--mid);
+    border-radius: 0 6px 6px 0;
+    transition:
+        border-color 0.3s ease,
+        background-color 0.3s ease,
+        color 0.3s ease;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid var(--line);
+    margin: 2em 0;
+    transition: border-color 0.3s ease;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+}
+
+/* === Layout === */
+.container {
+    max-width: var(--container-width, 850px);
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+.site-main {
+    position: relative;
+    z-index: 10;
+    padding: 2rem 0 4rem;
+    flex: 1;
+}
+
+.site-main > .container {
+    max-width: var(--container-width, 850px);
+}
+
+/* === Scene Layer (atmospheric effects overlay) === */
+.scene-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    will-change: transform;
+    transform: translateZ(0);
+}
+
+/* === Ambient neon glow (formerly cloud/fog) ===
+   Two corner radial gradients in primary/secondary neon — gives the void
+   subtle depth. Visible only in night scene. */
+.scene-glow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    background:
+        radial-gradient(ellipse 60% 50% at 15% 10%, var(--neon-glow) 0%, transparent 65%),
+        radial-gradient(ellipse 55% 45% at 88% 92%, var(--neon-glow-2) 0%, transparent 65%);
+    mix-blend-mode: screen;
+}
+
+[data-scene="night"] .scene-glow {
+    opacity: 0.55;
+}
+[data-scene="sunny"] .scene-glow {
+    opacity: 0.35;
+    mix-blend-mode: multiply;
+}
+
+/* === Footer === */
+.site-footer {
+    position: relative;
+    z-index: 10;
+    padding: 2rem 0;
+    text-align: center;
+    color: var(--mid);
+    font-size: 0.82rem;
+    border-top: 1px solid var(--line);
+    transition:
+        border-color 0.3s ease,
+        color 0.3s ease;
+}
+
+.footer-line {
+    font-family: var(--font-mono);
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.footer-line.secondary { margin-top: 0.4rem; }
+
+
+/* === Selection === */
+[data-scene="sunny"] ::selection {
+    background: #a8b2c0;
+    color: var(--text);
+}
+[data-scene="night"] ::selection {
+    background: #3d4f6a;
+    color: var(--text);
+}
+
+/* === Custom Scrollbar === */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+}
+*::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb {
+    background: var(--line);
+    border-radius: 4px;
+    transition: background 0.2s ease;
+}
+*::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--neon-glow);
+}
+
+/* === Image Zoom === */
+.img-zoom-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: rgba(0, 0, 0, 0);
+    backdrop-filter: blur(0px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: zoom-out;
+    opacity: 0;
+    transition: opacity 0.25s ease, background 0.3s ease, backdrop-filter 0.3s ease;
+}
+
+.img-zoom-overlay.open {
+    opacity: 1;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(8px);
+}
+
+.img-zoom-image {
+    max-width: 90vw;
+    max-height: 90vh;
+    border-radius: 6px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    transform: scale(0.92);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.img-zoom-overlay.open .img-zoom-image {
+    transform: scale(1);
+}
+
+/* === Encrypted Content === */
+.encrypt-locked {
+    text-align: center;
+    padding: 3rem 1.5rem;
+    border: 1px dashed var(--line);
+    border-radius: 6px;
+    transition: border-color 0.3s ease;
+}
+
+.encrypt-prompt svg {
+    color: var(--mid);
+    margin-bottom: 1rem;
+}
+
+.encrypt-hint {
+    color: var(--mid);
+    font-size: 0.9rem;
+    margin-bottom: 1.2rem;
+}
+
+.encrypt-form {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.encrypt-input {
+    font-family: inherit;
+    font-size: 0.88rem;
+    padding: 0.4em 0.8em;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--bg);
+    color: var(--text);
+    outline: none;
+    width: 200px;
+    transition: border-color 0.2s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+.encrypt-input:focus {
+    border-color: var(--mid);
+}
+
+.encrypt-btn {
+    font-family: inherit;
+    font-size: 0.85rem;
+    padding: 0.4em 1em;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: none;
+    color: var(--mid);
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.encrypt-btn:hover {
+    border-color: var(--mid);
+    color: var(--text);
+}
+
+.encrypt-error {
+    color: #c44;
+    font-size: 0.82rem;
+    margin-top: 0.8rem;
+}
+
+/* === Waline Comment Overrides === */
+#waline-comment {
+    --waline-bg-color: transparent;
+    --waline-bg-color-light: var(--line);
+    --waline-bg-color-hover: var(--line);
+    --waline-border-color: var(--line);
+    --waline-disable-bg-color: var(--line);
+    --waline-color: var(--text);
+    --waline-active-color: var(--accent);
+    --waline-theme-color: var(--accent);
+    --waline-font-size: 0.9rem;
+    --waline-border: 1px solid var(--line);
+    --waline-avatar-size: 2.5rem;
+    margin-top: 2rem;
+}
+
+.post-views {
+    color: var(--mid);
+}
+
+/* === 404 (terminal style) === */
+.error-page {
+    padding: 8rem 0 3rem;
+}
+
+.error-terminal {
+    max-width: 640px;
+    margin: 0 auto;
+    font-family: var(--font-mono);
+    background: color-mix(in srgb, var(--surface-1) 60%, transparent);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 1.4rem 1.5rem;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25), 0 0 0 1px var(--neon-glow);
+}
+
+.error-term-line {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    font-size: 0.92rem;
+    line-height: 1.7;
+}
+
+.error-term-prompt {
+    color: var(--accent);
+    font-weight: 700;
+    text-shadow: 0 0 10px var(--neon-glow);
+}
+
+.error-term-cmd { color: var(--text); }
+
+.error-term-out {
+    color: var(--mid);
+    font-size: 0.88rem;
+    margin: 0.2rem 0 1.1rem;
+    line-height: 1.7;
+}
+
+.error-term-cursor {
+    display: inline-block;
+    width: 0.55em;
+    height: 1.05em;
+    vertical-align: text-bottom;
+    background: var(--accent);
+    box-shadow: 0 0 10px var(--neon-glow);
+    animation: terminal-blink 1.1s steps(1) infinite;
+}
+
+.error-actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+}
+
+.error-link {
+    font-size: 0.88rem;
+    color: var(--mid);
+    border: 1px solid var(--line);
+    padding: 0.4em 1em;
+    border-radius: 6px;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.error-link:hover {
+    color: var(--text);
+    border-color: var(--mid);
+}
+
+.error-search-btn {
+    font-size: 0.88rem;
+    font-family: inherit;
+    color: var(--bg);
+    background: var(--accent);
+    border: none;
+    padding: 0.4em 1.1em;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.error-search-btn:hover {
+    opacity: 0.8;
+}
+
+.error-recent {
+    max-width: 600px;
+    margin: 0 auto;
+    padding-bottom: 5rem;
+}
+
+.error-recent-title {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    color: var(--mid);
+    font-weight: 400;
+    margin-bottom: 1.25rem;
+    text-align: center;
+}
+
+/* === Shared list-page header (archive / timeline / interests / links) === */
+.list-header {
+    padding: 20px 0 2.5rem;
+}
+
+.list-eyebrow {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+}
+
+.list-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    margin: 0;
+}
+
+.list-desc {
+    color: var(--mid);
+    font-size: 0.95rem;
+    max-width: 640px;
+    margin: 0.6rem 0 0;
+}
+
+/* Modifier for single-post header: keep the 20px top padding but add the post-only
+   bottom divider that separates the meta row from the article body. */
+.list-header--post {
+    padding-bottom: 1.8rem;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 2.2rem;
+    transition: border-color 0.3s ease;
+}
+
+/* === Shared pill buttons (archive tag filter / timeline tag filter / timeline toggle) === */
+.archive-tag,
+.tl-tag,
+.tl-toggle-hidden {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text);
+    background: color-mix(in srgb, var(--surface-1) 75%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line));
+    border-radius: 999px;
+    padding: 0.22em 0.7em;
+    cursor: pointer;
+    transition:
+        border-color 0.2s ease,
+        color 0.2s ease,
+        background-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.archive-tag:hover,
+.tl-tag:hover,
+.tl-toggle-hidden:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
+    box-shadow: 0 0 0 1px var(--neon-glow);
+}
+
+.archive-tag.active,
+.tl-tag.active,
+.tl-toggle-hidden.active {
+    color: var(--bg);
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 0 10px var(--neon-glow);
+}
+
+/* Night scene: dim down the active fill since --accent #00d9ff is brighter than day */
+[data-scene="night"] .archive-tag.active,
+[data-scene="night"] .tl-tag.active,
+[data-scene="night"] .tl-toggle-hidden.active {
+    background: color-mix(in srgb, var(--accent) 86%, #000);
+    border-color: color-mix(in srgb, var(--accent) 86%, #000);
+    box-shadow: 0 0 9px color-mix(in srgb, var(--neon-glow) 80%, transparent);
+}
+
+/* === Shared inline tag chips (archive post item / timeline entry) === */
+.chip,
+.tl-entry-tag {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
+    color: var(--mid);
+    background: color-mix(in srgb, var(--surface-1) 70%, transparent);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.15em 0.55em;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+/* === Shared card tag (interests cards / links cards) ===
+   Highlight uses accent color + soft neon-glow so the tag never blends into
+   the card border. */
+.interest-tag,
+.link-tag {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--text);
+    background: color-mix(in srgb, var(--surface-1) 70%, transparent);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 0.1em 0.55em;
+    flex-shrink: 0;
+    transition: border-color 0.3s ease, color 0.3s ease, background-color 0.3s ease;
+    /* Frost glass: blur whatever sits behind the tag (card bg image, page bg)
+       so the tag never blends into a noisy underlay. */
+    backdrop-filter: blur(8px) saturate(1.4);
+    -webkit-backdrop-filter: blur(8px) saturate(1.4);
+}
+
+.interest-card:hover .interest-tag,
+.link-card:hover .link-tag {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+/* === Mobile: encrypt form stacks vertically (≤480px) ===
+   Two-item flex row (input + button) overflows very narrow screens. */
+@media (max-width: 480px) {
+    .encrypt-form {
+        flex-direction: column;
+        align-items: center;
+    }
+    .encrypt-input {
+        width: 100%;
+        max-width: 240px;
+    }
+}
+
+/* === Accessibility: respect prefers-reduced-motion ===
+   全局兜底:对动效敏感用户,把所有 transition/animation 压到最短,
+   覆盖 timeline.css/awards.css/main.css 及其他模块未单独声明守卫的规则。
+   各模块若需要保留极少数功能性动画(如焦点指示),可在自己的 @media 段里再覆盖。 */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+    /* 隐藏装饰性场景粒子层(night.js 雨/雪、sunny.js 樱花/光束等)。
+       canvas/div 由 JS 动态注入到 #scene-layer,这里整体藏掉,
+       不影响 header/正文等持久 UI。 */
+    #scene-layer > * {
+        display: none !important;
+    }
+}

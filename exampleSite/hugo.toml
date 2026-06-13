@@ -1,0 +1,205 @@
+# ============================================================================
+# Aincrad 主题示例配置 / Aincrad theme example config
+# 复制本文件到你的站点根目录并改名为 hugo.toml，按需修改即可。
+# 带 # 注释的行是可选项，取消注释后生效；未列出的项会使用主题内置默认值。
+# ============================================================================
+
+baseURL = 'https://example.org/'
+locale = 'en-us'
+title = "Aincrad"
+theme = 'Aincrad'
+
+# 标签分类（文章 frontmatter 里写 tags 即可，无需改动）
+[taxonomies]
+  tag = 'tags'
+
+# 首页 / section 输出 HTML + RSS + JSON（JSON 供站内搜索使用，必须保留）
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+  section = ["HTML", "RSS"]
+
+[pagination]
+  pagerSize = 10
+
+[markup]
+  [markup.highlight]
+    # 用类名输出，让主题的 syntax.css 接管配色（不要改成 true）
+    noClasses = false
+    lineNos = true
+    lineNumbersInTable = false
+    codeFences = true
+    guessSyntax = true
+    tabWidth = 4
+    style = "dracula"
+  [markup.goldmark.renderer]
+    # 允许文章内嵌 HTML（加密 shortcode 等需要）
+    unsafe = true
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 4
+
+[params]
+  # —— 基本信息 ——
+  author = "Rudeus Greyrat"            # 作者名（RSS / footer 版权 / hero 回退）
+  description = "转生异世界后，我立志精通所有魔法 —— 一个用 Aincrad 主题搭的演示博客。"
+  brandName = "~/blog"                 # 左上角导航标识（与网页 title 解耦）
+  terminalUser = "rudeus@greyrat"      # 关于页 / 文章页终端框的提示符（user@host）
+  # startYear = 2024                   # 版权起始年，footer 显示 "起始年 - 今年"
+  # icp = "京ICP备00000000号"          # 备案号（中国大陆站点可选）
+  # footerCredit = 'Powered by Hugo & Aincrad'  # 自定义 footer 署名（支持 HTML）
+
+  # —— 首页 Hero ——
+  # 也可在 content/_index.md 的 frontmatter 里写 heroName/heroEyebrow/bio 覆盖
+  # heroName = "Your Name"
+  # heroEyebrow = "// welcome"
+  # heroTagline = "A brief description about yourself goes here."
+  heroScrollLabel = "scroll"
+  avatar = "/rudeus.png"               # 头像，放在站点 static/ 下
+
+  # —— 社交链接（hero 按钮，留空/删除即不显示）——
+  github = "https://github.com/yourname"
+  # bilibili = "https://space.bilibili.com/000000"
+  # steam = "https://steamcommunity.com/id/yourname/"
+  # x = "https://x.com/yourname"
+  # twitter = "https://twitter.com/yourname"
+  # qq = "tencent://message/?uin=10000"
+  # email = "mailto:you@example.com"
+  # twitterHandle = "yourname"         # Twitter Card 用，不带 @
+  # defaultOGImage = "/avatar.svg"     # 社交分享默认预览图
+
+  # —— 背景壁纸（可选，留空即纯色背景）——
+  sunnyBgImage = "/bg-sunny.svg"       # 日间背景
+  nightBgImage = "/bg-night.svg"       # 夜间背景
+
+  # —— 背景音乐（可选，配置后 header 出现播放按钮）——
+  # musicFile = "music/bgm.mp3"        # 放在站点 static/music/ 下
+  # musicVolume = 0.6
+  # musicLabel = "Music"
+
+  # —— 首页文章块 ——
+  pinnedMax = 3                        # 首页/归档置顶文章最多显示数
+  recentPostCount = 5                  # 首页最近文章数
+  pinnedEyebrow = "// pinned"
+  pinnedLabel = "PINNED"
+  recentEyebrow = "// latest"
+  recentTitle = "Recent"
+  recentMoreText = "All posts"
+
+  # —— 归档页 ——
+  archiveEyebrow = "// archive"
+  archiveTagAll = "All"                # 标签筛选里的“全部”按钮文案
+  archivePageSize = 10                 # 归档每页文章数（不含置顶）
+  archiveCountSuffix = "entries"       # 年份徽章后缀
+  paginationNewer = "Newer"
+  paginationOlder = "Older"
+
+  # —— 各页面 eyebrow（标题上方小字，也可在各页 frontmatter 用 eyebrow 覆盖）——
+  postEyebrow = "// post"
+  pageEyebrow = "// page"
+  tagPageEyebrow = "// tag"
+  linksEyebrow = "// links"
+  interestsEyebrow = "// interests"
+  timelineEyebrow = "// timeline"
+
+  # —— 文章页 ——
+  tocTitle = "Contents"
+  wordsLabel = "words"
+  wordsPerMinute = 250                 # 阅读时长估算
+  backToTopLabel = "Back to top"
+  commentFallback = "Comments will be available soon."
+
+  # —— 相关文章 ——
+  relatedPostsMax = 3
+  relatedEyebrow = "// related"
+  relatedTitle = "Related"
+
+  # —— 时间线页 ——
+  timelineShowHidden = "Show hidden"
+  timelineHideHidden = "Hide hidden"
+
+  # —— 搜索 ——
+  searchPrompt = "❯"
+  searchPlaceholder = "Search posts..."
+  maxSearchResults = 10
+  noResultsText = "No results found."
+
+  # —— 加密（前端口令，详见 README 安全说明）——
+  encryptHint = "This content is encrypted. Please enter the password."
+  encryptBtn = "Unlock"
+  encryptError = "Wrong password"
+  encryptPlaceholder = "Password"
+  interestLockHint = "This content is locked."
+  encryptRssNotice = "🔒 This post is encrypted. Visit the site and enter the password to read it."
+
+  # —— 404 页（bash 终端风格，均可改文案）——
+  error404Path = "~/page-not-found"
+  error404Message = "No such file or directory"
+  error404Cmd = "ls ~/"
+  error404Link = "Back to home"
+  error404Search = "Search"
+  error404RecentTitle = "Recent posts"
+
+  # —— 开往（Travelling）友链接力（可选）——
+  # travellingURL = "https://www.travellings.cn/train"
+
+  # —— 入场动画冷却（分钟）。也可在 _index.md 的 intro.cooldownMin 覆盖；0=每次都播放 ——
+  introCooldownMin = 20
+
+  # —— 兴趣页分类标签（key=数据里的 category，value=显示名）——
+  [params.interestCategories]
+    game = "Games"
+    book = "Books"
+    music = "Music"
+    movie = "Movies"
+    anime = "Anime"
+    tv = "TV"
+
+  # —— 粒子：夜间场景 ——
+  [params.night]
+    particlePreset = "flame"           # flame（火焰）/ glow（蓝光点）
+    particleCount = 60
+    particleCountMobile = 30
+    particleColor = "80,200,255"       # RGB
+
+  # —— 粒子：日间场景 ——
+  [params.sunny]
+    particlePreset = "sakura"          # sakura（樱花）/ end（光芒碎片）
+
+  # —— 主题色 / 字体覆盖（可选，全部省略则用内置赛博暗系配色）——
+  # [params.style]
+  #   useGoogleFonts = true            # 关掉则不外链 Google Fonts
+  #   containerWidth = "850px"
+  #   headerWidth = "1100px"
+  #   fontDisplay = "'Space Grotesk', sans-serif"
+  #   fontBody = "'Inter', sans-serif"
+  #   fontMono = "'JetBrains Mono', monospace"
+  #   [params.style.sunny]
+  #     accent = "#0a7ea4"
+  #     accent2 = "#7c3aed"
+  #   [params.style.night]
+  #     accent = "#50c8ff"
+  #     accent2 = "#a06bff"
+
+  # —— Waline 评论（可选，填入你的服务端地址即启用）——
+  # [params.waline]
+  #   serverURL = "https://your-waline.vercel.app"
+
+  # —— 导航栏 ——
+  [[params.nav]]
+    name = "Home"
+    url = "/"
+  [[params.nav]]
+    name = "Archive"
+    url = "/posts/"
+  [[params.nav]]
+    name = "Trajectory"
+    url = "/trajectory/"
+  [[params.nav]]
+    name = "Interests"
+    url = "/interests/"
+  [[params.nav]]
+    name = "Links"
+    url = "/friends/"
+  [[params.nav]]
+    name = "About"
+    url = "/about/"

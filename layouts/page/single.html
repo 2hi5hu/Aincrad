@@ -1,0 +1,28 @@
+{{ define "main" }}
+<div class="container">
+  <header class="list-header" data-reveal>
+    <span class="list-eyebrow">{{ .Params.eyebrow | default .Site.Params.pageEyebrow | default "// page" }}</span>
+    <h1 class="list-title">{{ .Title }}</h1>
+    {{ with .Params.description | default .Description }}
+    <p class="list-desc">{{ . | markdownify }}</p>
+    {{ end }}
+  </header>
+
+  {{ if .Params.password }}
+  <div class="encrypt-container" data-encrypt-password="{{ .Params.password | htmlEscape }}">
+    <div class="encrypt-content post-content">
+      {{ .Content }}
+    </div>
+  </div>
+  {{ else }}
+  <div class="post-content">
+    {{ .Content }}
+  </div>
+  {{ end }}
+</div>
+{{ end }}
+
+{{ define "styles" }}
+{{ $post := resources.Get "css/post.css" }}
+<link rel="stylesheet" href="{{ $post.RelPermalink }}">
+{{ end }}

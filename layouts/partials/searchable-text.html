@@ -1,0 +1,14 @@
+{{/* searchable-text.html — returns plain text safe to expose in search/RSS.
+     Full-encrypt posts (frontmatter `password`) yield empty content.
+     Partial-encrypt posts: encrypt shortcode blocks are stripped from the raw
+     markdown before rendering, so public sections stay searchable while encrypted
+     sections are excluded. Working at the markdown source level avoids the
+     nested-div ambiguity that HTML-level stripping would hit. */}}
+{{- $out := "" -}}
+{{- if not .Params.password -}}
+  {{- $raw := .RawContent -}}
+  {{- $raw = replaceRE `(?s){{[<%]\s*encrypt\b[^}]*?[>%]}}.*?{{[<%]\s*/\s*encrypt\s*[>%]}}` "" $raw -}}
+  {{- $html := .RenderString $raw -}}
+  {{- $out = $html | plainify -}}
+{{- end -}}
+{{- $out -}}

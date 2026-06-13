@@ -1,0 +1,135 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+{{/* Computed values reused across meta tags */}}
+{{- $desc := .Description | default (.Summary | plainify | truncate 160) | default .Site.Params.description -}}
+{{- $ogTitle := cond .IsHome .Site.Title (.Title | default .Site.Title) -}}
+{{- $ogImage := "" -}}
+{{- if .Params.cover -}}{{- $ogImage = .Params.cover | absURL -}}{{- else if .Site.Params.defaultOGImage -}}{{- $ogImage = .Site.Params.defaultOGImage | absURL -}}{{- end -}}
+
+<title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} — {{ .Site.Title }}{{ end }}</title>
+<meta name="description" content="{{ $desc }}">
+
+{{/* === Favicon === */}}
+{{- with .Site.Params.favicon -}}
+{{- $ext := path.Ext . -}}
+{{- $type := "image/x-icon" -}}
+{{- if eq $ext ".png" }}{{ $type = "image/png" }}{{ else if eq $ext ".svg" }}{{ $type = "image/svg+xml" }}{{ else if (or (eq $ext ".jpg") (eq $ext ".jpeg")) }}{{ $type = "image/jpeg" }}{{ end -}}
+<link rel="icon" type="{{ $type }}" href="{{ . | relURL }}">
+<link rel="shortcut icon" type="{{ $type }}" href="{{ . | relURL }}">
+{{- with $.Site.Params.appleTouchIcon }}
+<link rel="apple-touch-icon" href="{{ . | relURL }}">
+{{- else }}
+<link rel="apple-touch-icon" href="{{ $.Site.Params.favicon | relURL }}">
+{{- end }}
+{{- end }}
+<link rel="canonical" href="{{ .Permalink }}">
+{{ range .AlternativeOutputFormats -}}
+<link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .Permalink }}">
+{{ end }}
+{{/* === Open Graph === */}}
+<meta property="og:site_name" content="{{ .Site.Title }}">
+<meta property="og:title" content="{{ $ogTitle }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+{{- with $ogImage }}
+<meta property="og:image" content="{{ . }}">
+{{- end }}
+{{- if .IsPage }}
+<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+{{- end }}
+
+{{/* === Twitter Card === */}}
+<meta name="twitter:card" content="{{ if $ogImage }}summary_large_image{{ else }}summary{{ end }}">
+<meta name="twitter:title" content="{{ $ogTitle }}">
+<meta name="twitter:description" content="{{ $desc }}">
+{{- with $ogImage }}
+<meta name="twitter:image" content="{{ . }}">
+{{- end }}
+{{- with .Site.Params.twitterHandle }}
+<meta name="twitter:site" content="@{{ . }}">
+{{- end }}
+
+{{/* === Fonts: display (titles) + body + mono. Override via params.style.fontDisplay etc. === */}}
+{{- $useGoogleFonts := .Site.Params.style.useGoogleFonts | default true -}}
+{{- if $useGoogleFonts -}}
+<link rel="dns-prefetch" href="//fonts.googleapis.com">
+<link rel="dns-prefetch" href="//fonts.gstatic.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap"></noscript>
+{{- end }}
+
+{{ $main := resources.Get "css/main.css" }}
+{{ $header := resources.Get "css/header.css" }}
+{{ $syntax := resources.Get "css/syntax.css" }}
+{{ $intro := resources.Get "css/intro.css" }}
+{{ $reveal := resources.Get "css/reveal.css" }}
+{{ $styles := slice $main $header $syntax $intro $reveal | resources.Concat "css/bundle.css" }}
+<link rel="stylesheet" href="{{ $styles.RelPermalink }}">
+
+{{- with .Site.Params.style -}}
+<style>
+:root {
+  {{- with .containerWidth }}--container-width: {{ . }};{{ end }}
+  {{- with .headerWidth }}--header-width: {{ . }};{{ end }}
+  {{- with .fontSize }}--base-font-size: {{ . }};{{ end }}
+  {{- with .fontFamily }}--font-family: {{ . }};{{ end }}
+  {{- with .fontDisplay }}--font-display: {{ . }};{{ end }}
+  {{- with .fontBody }}--font-body: {{ . }};{{ end }}
+  {{- with .fontMono }}--font-mono: {{ . }};{{ end }}
+  {{- with .codeFontFamily }}--code-font-family: {{ . }};{{ end }}
+}
+{{- with .sunny }}
+[data-scene="sunny"] {
+  {{- with .bg }}--bg: {{ . }};{{ end }}
+  {{- with .text }}--text: {{ . }};{{ end }}
+  {{- with .mid }}--mid: {{ . }};{{ end }}
+  {{- with .line }}--line: {{ . }};{{ end }}
+  {{- with .accent }}--accent: {{ . }};{{ end }}
+  {{- with .accent2 }}--accent-2: {{ . }};{{ end }}
+  {{- with .surface1 }}--surface-1: {{ . }};{{ end }}
+  {{- with .surface2 }}--surface-2: {{ . }};{{ end }}
+  {{- with .neonGlow }}--neon-glow: {{ . }};{{ end }}
+  {{- with .neonGlow2 }}--neon-glow-2: {{ . }};{{ end }}
+  {{- with .gradText }}--grad-text: {{ . }};{{ end }}
+}
+{{- end }}
+{{- with .night }}
+[data-scene="night"] {
+  {{- with .bg }}--bg: {{ . }};{{ end }}
+  {{- with .text }}--text: {{ . }};{{ end }}
+  {{- with .mid }}--mid: {{ . }};{{ end }}
+  {{- with .line }}--line: {{ . }};{{ end }}
+  {{- with .accent }}--accent: {{ . }};{{ end }}
+  {{- with .accent2 }}--accent-2: {{ . }};{{ end }}
+  {{- with .surface1 }}--surface-1: {{ . }};{{ end }}
+  {{- with .surface2 }}--surface-2: {{ . }};{{ end }}
+  {{- with .neonGlow }}--neon-glow: {{ . }};{{ end }}
+  {{- with .neonGlow2 }}--neon-glow-2: {{ . }};{{ end }}
+  {{- with .gradText }}--grad-text: {{ . }};{{ end }}
+}
+{{- end }}
+</style>
+{{- end -}}
+
+{{- with .Site.Params.sunnyBgImage }}
+<style>
+[data-scene="sunny"] { --sunny-bg-image: url('{{ . | relURL }}'); }
+</style>
+{{- end }}
+
+{{- with .Site.Params.nightBgImage }}
+<style>
+[data-scene="night"] { --night-bg-image: url('{{ . | relURL }}'); }
+</style>
+{{- end }}
+
+{{ with .Site.Params.waline }}
+<link rel="dns-prefetch" href="//unpkg.com">
+<link rel="preconnect" href="https://unpkg.com">
+<link rel="stylesheet" href="https://unpkg.com/@waline/client@v3/dist/waline.css">
+{{ end }}
+

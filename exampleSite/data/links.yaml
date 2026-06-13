@@ -1,0 +1,29 @@
+# 友链 / Links —— 分组展示。image 可选（无图卡片也能显示）；图片放站点 static/ 下
+list:
+  - group: "同伴 / Companions"
+    items:
+      - name: "Eris"
+        url: "https://example.com/eris"
+        tag: "Sword"
+        desc: "红发剑士，脾气火爆但可靠。剑术比我的魔法还猛。"
+
+      - name: "Roxy"
+        url: "https://example.com/roxy"
+        tag: "Mentor"
+        desc: "我的第一位魔法老师，蓝发的水系圣级魔术师。"
+
+      - name: "Sylphiette"
+        url: "https://example.com/sylphie"
+        desc: "青梅竹马，无图卡片也能正常显示，desc 留空也可以。"
+
+  - group: "资源 / Resources"
+    items:
+      - name: "Hugo"
+        url: "https://gohugo.io/"
+        tag: "Framework"
+        desc: "全世界最快的静态站点生成框架。"
+
+      - name: "Aincrad Theme"
+        url: "https://github.com/2hi5hu/Aincrad"
+        tag: "Theme"
+        desc: "驱动这个演示站的主题。"

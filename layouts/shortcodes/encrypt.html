@@ -1,0 +1,3 @@
+<div class="encrypt-container" data-encrypt-password="{{ .Get "password" | htmlEscape }}">
+  <div class="encrypt-content">{{ .Inner | markdownify }}</div>
+</div>

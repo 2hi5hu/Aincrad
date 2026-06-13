@@ -1,0 +1,10 @@
+{{- /* 特定内容展示块。用法:
+  {{< callout type="recruit" title="招募启事" >}} 内容 markdown {{< /callout >}}
+  type 可选: recruit(强调虚线框) / note(中性) / warn(警示) / contact(发光强调),默认 note
+*/ -}}
+{{- $type := .Get "type" | default "note" -}}
+{{- $title := .Get "title" -}}
+<div class="abt-callout" data-type="{{ $type }}">
+  {{- with $title }}<span class="abt-callout-tag">{{ . }}</span>{{ end -}}
+  <div class="abt-callout-txt">{{ .Inner | markdownify }}</div>
+</div>

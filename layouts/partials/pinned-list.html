@@ -1,0 +1,43 @@
+{{/*
+  pinned-list — render a list of pinned posts (sword icon + title + arrow).
+  Hides itself when the list is empty.
+
+  Usage:
+    {{ partial "pinned-list.html" (dict "pinned" $pinned) }}
+    {{ partial "pinned-list.html" (dict "pinned" $pinned "eyebrow" "// pinned" "delayBase" 480) }}
+
+  Args (dict):
+    pinned    : slice of Page  - required; the posts to render
+    eyebrow   : string         - optional; default "// pinned"
+    delayBase : int            - optional; base scroll-reveal delay in ms (default 0)
+*/}}
+{{ $pinned := .pinned }}
+{{ if $pinned }}
+{{ $eyebrow := .eyebrow | default "// pinned" }}
+{{ $delayBase := .delayBase | default 0 }}
+<section class="pinned-block" data-reveal{{ if gt $delayBase 0 }} data-reveal-delay="{{ $delayBase }}"{{ end }}>
+  <header class="pinned-block-head">
+    <span class="section-eyebrow">{{ $eyebrow }}</span>
+  </header>
+  <ul class="post-list pinned-list">
+    {{ range $i, $p := $pinned }}
+    <li class="post-item" data-reveal data-reveal-delay="{{ add $delayBase (mul $i 60) }}">
+      <a href="{{ .RelPermalink }}" class="post-item-link">
+        <time class="post-item-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>
+        <span class="post-item-main">
+          <span class="post-item-title"><span class="post-item-pin" aria-hidden="true">{{ partial "icon-sword.html" (dict "size" 14) }}</span>{{ .Title }}</span>
+          {{ with .Params.tags }}
+          <span class="post-item-tags" aria-hidden="true">
+            {{ range first 3 . }}<span class="chip">{{ . }}</span>{{ end }}
+          </span>
+          {{ end }}
+        </span>
+        <span class="post-item-meta">
+          <span class="post-item-arrow" aria-hidden="true">→</span>
+        </span>
+      </a>
+    </li>
+    {{ end }}
+  </ul>
+</section>
+{{ end }}

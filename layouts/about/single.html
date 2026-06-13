@@ -1,0 +1,39 @@
+{{ define "main" }}
+{{- $user := .Site.Params.terminalUser | default "user@host" -}}
+{{- $file := .Params.terminalFile | default "about.md" -}}
+<div class="container">
+  <header class="list-header" data-reveal>
+    <span class="list-eyebrow">{{ .Params.eyebrow | default .Site.Params.aboutEyebrow | default "// about" }}</span>
+    <h1 class="list-title">{{ .Title }}</h1>
+    {{ with .Params.description | default .Description }}
+    <p class="list-desc">{{ . | markdownify }}</p>
+    {{ end }}
+  </header>
+
+  <div class="abt-card" id="abt-card">
+    <div class="abt-bar">
+      <span class="abt-dot abt-dot-r"></span><span class="abt-dot abt-dot-y"></span><span class="abt-dot abt-dot-g"></span>
+      <span class="abt-bar-title">{{ $user }}: ~ — bash</span>
+    </div>
+    <div class="abt-body">
+      {{ with .Site.Params.avatar }}
+      <div class="abt-avatar"><img src="{{ . | relURL }}" alt="{{ $.Title }}" loading="eager"></div>
+      {{ end }}
+      <p class="abt-line"><span class="abt-p">{{ $user }}</span><span class="abt-c">:</span><span class="abt-pa">~</span><span class="abt-c">$</span> <span class="abt-typed" data-cmd="cat {{ $file }}"></span><span class="abt-cur">▋</span></p>
+
+      <div class="abt-out">
+        <div class="abt-prose post-content">
+          {{ .Content }}
+        </div>
+      </div>
+
+      <p class="abt-line abt-line-end" aria-hidden="true"><span class="abt-p">{{ $user }}</span><span class="abt-c">:</span><span class="abt-pa">~</span><span class="abt-c">$</span> <span class="abt-cur">▋</span></p>
+    </div>
+  </div>
+</div>
+{{ end }}
+
+{{ define "styles" }}
+{{ $about := resources.Get "css/about.css" }}
+<link rel="stylesheet" href="{{ $about.RelPermalink }}">
+{{ end }}

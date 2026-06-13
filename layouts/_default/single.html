@@ -1,0 +1,97 @@
+{{ define "main" }}
+<div class="post-progress" aria-hidden="true"><span></span></div>
+<article class="container post-single has-terminal">
+  <header class="list-header list-header--post" data-reveal>
+    <span class="list-eyebrow">{{ .Params.eyebrow | default .Site.Params.postEyebrow | default "// post" }}</span>
+    <h1 class="list-title">{{ .Title }}</h1>
+    <div class="post-meta">
+      {{ if .Params.pinned }}
+      <span class="post-pinned-badge" title="Pinned post">{{ partial "icon-sword.html" (dict "size" 12) }}<span>{{ .Site.Params.pinnedLabel | default "PINNED" }}</span></span>
+      {{ end }}
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+      <span class="post-reading-time">{{ .WordCount }} {{ .Site.Params.wordsLabel | default "words" }} · {{ math.Round (div (countwords .Content) (.Site.Params.wordsPerMinute | default 250.0)) }} min read</span>
+      {{ with .Site.Params.waline }}
+      <span class="post-views"><span class="waline-pageview-count" data-path="{{ $.RelPermalink }}"> </span> views</span>
+      {{ end }}
+      {{ with .Params.tags }}
+      <span class="post-tags">
+        {{ range . }}<a href="{{ "tags/" | relURL }}{{ . | urlize }}/" class="tag">#{{ . }}</a>{{ end }}
+      </span>
+      {{ end }}
+    </div>
+  </header>
+
+  {{ if .TableOfContents }}
+  <aside class="toc-sidebar"{{ if .Params.password }} style="display:none" data-encrypt-toc{{ end }}>
+    <nav class="toc-nav">
+      <span class="toc-title">{{ .Site.Params.tocTitle | default "Contents" }}</span>
+      {{ .TableOfContents }}
+    </nav>
+  </aside>
+  {{ end }}
+
+  {{ $filename := printf "%s.md" (.Slug | default (.Title | urlize)) }}
+  {{ with .File }}{{ $filename = .LogicalName }}{{ end }}
+  <div class="post-terminal" id="pt-terminal">
+    <div class="post-terminal-bar">
+      <span class="pt-dot pt-dot-r"></span><span class="pt-dot pt-dot-y"></span><span class="pt-dot pt-dot-g"></span>
+      <span class="pt-bar-title">{{ .Site.Params.terminalUser | default "user@host" }}: ~/posts — bash</span>
+    </div>
+    <div class="post-terminal-body">
+      <p class="pt-cmdline"><span class="pt-prompt">{{ .Site.Params.terminalUser | default "user@host" }}</span><span class="pt-c">:</span><span class="pt-path">~/posts</span><span class="pt-c">$</span> <span class="pt-cmd" data-cmd="cat {{ $filename }}"></span><span class="pt-cursor">▋</span></p>
+      <div class="pt-out">
+      {{ if .Params.password }}
+      <div class="encrypt-container" data-encrypt-password="{{ .Params.password | htmlEscape }}">
+        <div class="encrypt-content post-content">
+          {{ .Content }}
+        </div>
+      </div>
+      {{ else }}
+      <div class="post-content">
+        {{ .Content }}
+      </div>
+      {{ end }}
+      </div>
+    </div>
+  </div>
+
+  <div class="post-footer">
+    {{ with .Params.tags }}
+    <div class="post-footer-tags">
+      {{ range . }}<a href="{{ "tags/" | relURL }}{{ . | urlize }}/" class="tag">#{{ . }}</a>{{ end }}
+    </div>
+    {{ end }}
+
+    {{ partial "related-posts.html" . }}
+
+    <nav class="post-nav">
+      {{ with .PrevInSection }}
+      <a href="{{ .RelPermalink }}" class="post-nav-link prev">&larr; {{ .Title }}</a>
+      {{ end }}
+      {{ with .NextInSection }}
+      <a href="{{ .RelPermalink }}" class="post-nav-link next">{{ .Title }} &rarr;</a>
+      {{ end }}
+    </nav>
+    {{ with .Site.Params.waline }}
+    <div id="waline-comment"></div>
+    {{ else }}
+    <div class="comment-placeholder">
+      <p class="comment-note">{{ .Site.Params.commentFallback | default "Comments will be available soon." }}</p>
+    </div>
+    {{ end }}
+  </div>
+</article>
+
+<button class="post-back-to-top" type="button" aria-label="{{ .Site.Params.backToTopLabel | default "Back to top" }}">
+  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+{{ end }}
+
+{{ define "styles" }}
+{{ $home := resources.Get "css/home.css" }}
+{{ $post := resources.Get "css/post.css" }}
+{{ $terminal := resources.Get "css/post-terminal.css" }}
+<link rel="stylesheet" href="{{ $home.RelPermalink }}">
+<link rel="stylesheet" href="{{ $post.RelPermalink }}">
+<link rel="stylesheet" href="{{ $terminal.RelPermalink }}">
+{{ end }}

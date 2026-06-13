@@ -1,0 +1,32 @@
+{{- /* 足迹时间线主体(纯时间线,无筛选/show hidden 控件)。接收 dict:
+       entries = timeline 条目切片(如 hugo.Data.timeline.entries)
+       ctx     = page context(保留参数,当前未使用)
+     timeline/single.html 与 trajectory 翻转正面共用此 partial,逻辑只此一份。 */ -}}
+{{- $entries := .entries -}}
+<div class="tl-container" id="tl-container">
+  {{ $index := 0 }}
+  {{ range sort $entries "date" "desc" }}
+  {{ $side := cond (eq (mod $index 2) 0) "tl-left" "tl-right" }}
+  <div class="tl-entry {{ $side }}" data-type="{{ .type }}">
+  {{ $index = add $index 1 }}
+    <div class="tl-marker">
+      {{ if eq .type "thought" }}
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      {{ else if eq .type "moment" }}
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+      {{ else }}
+        <span class="tl-dot"></span>
+      {{ end }}
+    </div>
+    <div class="tl-content">
+      <time class="tl-date">{{ .date }}</time>
+      {{ with .title }}<h3 class="tl-title">{{ . }}</h3>{{ end }}
+      <p class="tl-text">{{ .content }}</p>
+      {{ with .image }}<img src="{{ . }}" class="tl-image" alt="" loading="lazy" decoding="async">{{ end }}
+      {{ with .tags }}
+      <div class="tl-entry-tags">{{ range . }}<span class="tl-entry-tag">{{ . }}</span>{{ end }}</div>
+      {{ end }}
+    </div>
+  </div>
+  {{ end }}
+</div>

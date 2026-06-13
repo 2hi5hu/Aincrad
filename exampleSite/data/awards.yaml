@@ -1,0 +1,32 @@
+# 获奖 / 战绩记录 —— trajectory 翻转页背面数据。
+# 每条独立一项；按 time 降序渲染（最近在前），time 格式 "YYYY-MM"。
+# level 决定配色与名次徽章样式：g=金 / s=银 / b=铜 / n=特殊（其他）。
+# note 可选。以下为 Rudeus 世界观示例，请替换为自己的真实记录。
+awards:
+  - time: "2024-11"
+    rank: "圣级魔术师"
+    level: g
+    event: "魔法大学 · 全系魔法认定"
+    note: "水火风土四系全数通过 / all-element certified"
+
+  - time: "2024-08"
+    rank: "冠军"
+    level: g
+    event: "阿斯拉王国 · 青年魔法锦标赛"
+
+  - time: "2024-02"
+    rank: "亚军"
+    level: s
+    event: "魔法都市 · 无咏唱表演赛"
+    note: "个人赛 / solo"
+
+  - time: "2023-07"
+    rank: "季军"
+    level: b
+    event: "冒险者公会 · 新人试炼"
+
+  - time: "2023-01"
+    rank: "特别奖"
+    level: n
+    event: "拉诺亚魔法学院 · 年度新星"
+    note: "导师特别推荐 / mentor's pick"

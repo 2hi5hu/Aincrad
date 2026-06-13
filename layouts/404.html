@@ -1,0 +1,49 @@
+{{ define "main" }}
+<div class="container">
+  <section class="error-page error-terminal" data-reveal>
+    <div class="error-term-line">
+      <span class="error-term-prompt">$</span>
+      <span class="error-term-cmd">cd {{ .Site.Params.error404Path | default "~/page-not-found" }}</span>
+    </div>
+    <p class="error-term-out">bash: cd: {{ .Site.Params.error404Path | default "~/page-not-found" }}: {{ .Site.Params.error404Message | default "No such file or directory" }}</p>
+    <div class="error-term-line">
+      <span class="error-term-prompt">$</span>
+      <span class="error-term-cmd error-term-typed">{{ .Site.Params.error404Cmd | default "ls ~/" }}</span>
+      <span class="error-term-cursor" aria-hidden="true"></span>
+    </div>
+    <div class="error-actions">
+      <a href="{{ site.Home.RelPermalink }}" class="error-link">&larr; {{ .Site.Params.error404Link | default "Back to home" }}</a>
+      <button type="button" class="error-search-btn" onclick="document.getElementById('search-btn')?.click()">
+        {{ .Site.Params.error404Search | default "Search" }}
+      </button>
+    </div>
+  </section>
+
+  {{ $recent := first 5 (where .Site.RegularPages "Section" "posts") }}
+  {{ if $recent }}
+  <section class="error-recent" data-reveal>
+    <h2 class="error-recent-title">{{ .Site.Params.error404RecentTitle | default "Recent posts" }}</h2>
+    <ul class="post-list">
+      {{ range $i, $p := $recent }}
+      <li class="post-item" data-reveal data-reveal-delay="{{ mul $i 60 }}">
+        <a href="{{ .RelPermalink }}" class="post-item-link">
+          <time class="post-item-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01.02" }}</time>
+          <span class="post-item-main">
+            <span class="post-item-title">{{ .Title }}</span>
+          </span>
+          <span class="post-item-meta">
+            <span class="post-item-arrow" aria-hidden="true">→</span>
+          </span>
+        </a>
+      </li>
+      {{ end }}
+    </ul>
+  </section>
+  {{ end }}
+</div>
+{{ end }}
+
+{{ define "styles" }}
+{{ $home := resources.Get "css/home.css" }}
+<link rel="stylesheet" href="{{ $home.RelPermalink }}">
+{{ end }}

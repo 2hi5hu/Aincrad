@@ -1,0 +1,66 @@
+{{ define "main" }}
+<div class="container archive">
+  <header class="list-header" data-reveal>
+    <span class="list-eyebrow">{{ .Site.Params.tagPageEyebrow | default "// tag" }}</span>
+    <h1 class="list-title">{{ .Title }}</h1>
+    <p class="list-desc">{{ len .Pages }} {{ .Site.Params.archiveCountSuffix | default "entries" }}</p>
+  </header>
+
+  {{ $perPage := .Site.Params.archivePageSize | default 10 }}
+  {{ $paginator := .Paginate .Pages $perPage }}
+  {{ $byYear := $paginator.Pages.GroupByDate "2006" }}
+
+  <div class="archive-stream" id="archive-stream">
+    {{ range $byYear }}
+    <section class="archive-year" data-year="{{ .Key }}" data-reveal>
+      <header class="year-label">
+        <span class="year-label-num" aria-hidden="true">{{ .Key }}</span>
+        <span class="year-label-meta">
+          <span class="year-label-line"></span>
+          <span class="year-label-count">{{ len .Pages }} {{ $.Site.Params.archiveCountSuffix | default "entries" }}</span>
+        </span>
+      </header>
+      <ul class="post-list archive-posts">
+        {{ range $i, $p := .Pages }}
+        <li class="post-item" data-reveal data-reveal-delay="{{ mul $i 40 }}">
+          <a href="{{ .RelPermalink }}" class="post-item-link">
+            <time class="post-item-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01.02" }}</time>
+            <span class="post-item-title">{{ .Title }}</span>
+            {{ with .Params.tags }}
+            <span class="post-item-tags" aria-hidden="true">
+              {{ range first 3 . }}<span class="chip">{{ . }}</span>{{ end }}
+            </span>
+            {{ end }}
+            <span class="post-item-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        {{ end }}
+      </ul>
+    </section>
+    {{ end }}
+  </div>
+
+  {{ if gt $paginator.TotalPages 1 }}
+  <nav class="pagination">
+    {{ if $paginator.HasPrev }}
+    <a href="{{ $paginator.Prev.URL }}" class="page-link">&larr; {{ .Site.Params.paginationNewer | default "Newer" }}</a>
+    {{ else }}
+    <span class="page-link disabled">&larr; {{ .Site.Params.paginationNewer | default "Newer" }}</span>
+    {{ end }}
+    <span class="page-info">{{ $paginator.PageNumber }} / {{ $paginator.TotalPages }}</span>
+    {{ if $paginator.HasNext }}
+    <a href="{{ $paginator.Next.URL }}" class="page-link">{{ .Site.Params.paginationOlder | default "Older" }} &rarr;</a>
+    {{ else }}
+    <span class="page-link disabled">{{ .Site.Params.paginationOlder | default "Older" }} &rarr;</span>
+    {{ end }}
+  </nav>
+  {{ end }}
+</div>
+{{ end }}
+
+{{ define "styles" }}
+{{ $home := resources.Get "css/home.css" }}
+{{ $post := resources.Get "css/post.css" }}
+<link rel="stylesheet" href="{{ $home.RelPermalink }}">
+<link rel="stylesheet" href="{{ $post.RelPermalink }}">
+{{ end }}

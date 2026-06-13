@@ -1,0 +1,30 @@
+{{- /* 行内标签 pill。用法(同一行可放多个):
+  {{< tag text="GWHT" url="https://su-team.cn/" >}}   链接标签(强调色2)
+  {{< tag text="Misc" color="gold" >}}                 彩色标签
+  {{< tag text="友情&羁绊" dim="true" >}}              中性弱化标签
+  {{< tag text="微步在线" color="gold" badge="实习" >}} 右上角自定义角标(默认橙色)
+  {{< tag text="某项目" color="cyan" badge="NEW" badgeStyle="green" >}} 角标可选配色
+  {{< tag text="老牌" intern="true" >}}                兼容写法,等价 badge="intern"
+  参数: text=文字(必填); url=可选链接; dim=可选中性弱化;
+        color=配色 gold/flame/cyan/green/purple/blue/pink/red(缺省走强调色);
+        badge=右上角角标文字(任意,留空不显示);
+        badgeStyle=角标配色 orange(默认)/green/red/gold/blue/purple/mute;
+        intern=true 时角标显示 "intern"(向后兼容,等价 badge="intern") */ -}}
+{{- $txt := .Get "text" -}}
+{{- $url := .Get "url" -}}
+{{- $dim := .Get "dim" -}}
+{{- $color := .Get "color" -}}
+{{- $badge := .Get "badge" -}}
+{{- $badgeStyle := .Get "badgeStyle" | default "orange" -}}
+{{- $intern := .Get "intern" -}}
+{{- if and (not $badge) $intern }}{{ $badge = "intern" }}{{ end -}}
+{{- $cls := "abt-tag" -}}
+{{- if $url }}{{ $cls = printf "%s abt-tag-link" $cls }}{{ end -}}
+{{- if $dim }}{{ $cls = printf "%s abt-tag-dim" $cls }}{{ end -}}
+{{- with $color }}{{ $cls = printf "%s abt-tag-%s" $cls . }}{{ end -}}
+{{- if $badge }}{{ $cls = printf "%s abt-tag-badge abt-tag-badge-%s" $cls $badgeStyle }}{{ end -}}
+{{- if $url -}}
+<a class="{{ $cls }}" href="{{ $url }}"{{ with $badge }} data-badge="{{ . }}"{{ end }}>{{ $txt }}</a>
+{{- else -}}
+<span class="{{ $cls }}"{{ with $badge }} data-badge="{{ . }}"{{ end }}>{{ $txt }}</span>
+{{- end -}}

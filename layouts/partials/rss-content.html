@@ -1,0 +1,13 @@
+{{- /* rss-content.html — HTML body safe to expose in RSS.
+   Full-encrypt (frontmatter `password`): a locked notice instead of the body.
+   Partial-encrypt: encrypt shortcode blocks stripped from raw markdown, then
+   rendered — public sections stay, encrypted sections drop out.
+   Returns an HTML-escaped string suitable for an RSS <description>. */ -}}
+{{- $notice := .Site.Params.encryptRssNotice | default "🔒 This post is encrypted. Visit the site and enter the password to read it." -}}
+{{- if .Params.password -}}
+  {{- $notice -}}
+{{- else -}}
+  {{- $raw := .RawContent -}}
+  {{- $raw = replaceRE `(?s){{[<%]\s*encrypt\b[^}]*?[>%]}}.*?{{[<%]\s*/\s*encrypt\s*[>%]}}` "" $raw -}}
+  {{- .RenderString $raw -}}
+{{- end -}}

@@ -1,0 +1,67 @@
+{{/*
+  intro-overlay — SAO-style first-load splash overlay.
+
+  Reads .Params.intro from the page (typically content/_index.md):
+    enabled:        bool      # default true; false 时整个 partial 不渲染
+    welcome:        string    # 主标题
+    msgHead:        string    # 消息框顶栏（默认 "MESSAGE"）
+    msgLines:       []string  # 正文每行
+    msgSign:        string    # 可选，右对齐签名
+    skipText:       string    # SKIP 按钮文案（默认 "SKIP >>"）
+    holdAfterLast:  float     # 最后一行读完后停留秒数（默认 1.5）
+    cooldownMin:    int       # 两次展示之间的最小间隔（分钟，默认 20）；0 = 每次都展示
+
+  Required assets (loaded by head.html / baseof.html):
+    assets/css/intro.css
+    assets/js/intro.js
+
+  Usage in a page layout:
+    {{ partial "intro-overlay.html" . }}
+*/}}
+{{ with .Params.intro }}
+  {{/* default-enabled: missing or true → on; explicit false → off */}}
+  {{ $enabled := true }}
+  {{ if isset . "enabled" }}{{ $enabled = .enabled }}{{ end }}
+  {{ if $enabled }}
+    {{ $lines := .msgLines | default slice }}
+    {{ $sign := .msgSign }}
+    {{ $hold := .holdAfterLast | default 1.05 }}
+    {{ $linesAt := 0.91 }}      {{/* all message lines + sign share this single delay */}}
+    {{ $lineDuration := 0.28 }} {{/* match .intro-msg-body p animation duration */}}
+    {{ $fadeStart := add (add $linesAt $lineDuration) $hold }}
+    {{ $cooldownMin := .cooldownMin | default ($.Site.Params.introCooldownMin | default 20) }}
+    <div class="intro-overlay" aria-hidden="true"
+         style="--intro-end: {{ printf "%.2fs" $fadeStart }}"
+         data-cooldown-min="{{ $cooldownMin }}">
+      <div class="intro-stack">
+        <div class="intro-inner">
+          <h2 class="intro-welcome">{{ .welcome }}</h2>
+          <div class="intro-divider"></div>
+        </div>
+        <div class="intro-msg">
+          <header class="intro-msg-head">{{ .msgHead | default "MESSAGE" }}</header>
+          <div class="intro-msg-body">
+            {{ range $lines }}
+            <p style="animation-delay: {{ printf "%.2fs" $linesAt }}">{{ . }}</p>
+            {{ end }}
+            {{ with $sign }}
+            <p class="intro-msg-sign" style="animation-delay: {{ printf "%.2fs" $linesAt }}">{{ . }}</p>
+            {{ end }}
+          </div>
+        </div>
+      </div>
+      <button class="intro-skip" type="button" data-fade-ms="{{ math.Round (mul (add $fadeStart 0.8) 1000) }}">{{ .skipText | default "SKIP >>" }}</button>
+    </div>
+    {{/* Inline sync script: hide immediately if within cooldown, preventing any flash */}}
+    <script>
+    (function(){
+      var e=document.querySelector('.intro-overlay');
+      if(!e)return;
+      var ms=parseFloat(e.dataset.cooldownMin||'20')*60000;
+      if(ms<=0)return;
+      var last=+localStorage.getItem('intro-last-shown')||0;
+      if(Date.now()-last<ms)e.classList.add('is-skip');
+    })();
+    </script>
+  {{ end }}
+{{ end }}

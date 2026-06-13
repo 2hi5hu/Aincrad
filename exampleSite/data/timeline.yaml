@@ -1,0 +1,38 @@
+# 时间线 / Timeline —— type: moment | thought | （留空为普通节点）
+# tags 可选；hidden: true 的条目默认折叠，点“Show hidden”展开
+entries:
+  - date: "2024-11-01"
+    type: moment
+    title: "学会无咏唱魔法"
+    content: "不再需要念出冗长的咒文，魔力随心而动。这一刻，我感觉自己真正属于这个世界。"
+    tags:
+      - Magic
+      - Milestone
+
+  - date: "2024-06-15"
+    type: thought
+    title: "关于'重来一次'的随想"
+    content: "前世的我从不敢迈出门。这一世既然有了机会，再害怕就太浪费了。想法不必完美，先做了再说。"
+    tags:
+      - Note
+
+  - date: "2023-09-01"
+    title: "拜 Roxy 为师"
+    content: "遇到我的第一位魔法老师。她教会我的不只是魔法，还有'走出房间'这件事本身。"
+    tags:
+      - Magic
+
+  - date: "2022-04-10"
+    type: moment
+    title: "第一次成功咏唱火球术"
+    content: "魔法书翻了无数遍，终于在院子里点燃了第一颗火球。原来努力真的会有回报。"
+    tags:
+      - Magic
+      - Milestone
+
+  - date: "2021-01-01"
+    title: "转生到这个世界"
+    content: "睁开眼，成了 Greyrat 家的孩子。普通节点不指定 type，就像这条一样。"
+    hidden: false
+    tags:
+      - Life

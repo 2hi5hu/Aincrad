@@ -1,0 +1,47 @@
+{{ define "main" }}
+<div class="container">
+  <header class="list-header" data-reveal>
+    <span class="list-eyebrow">{{ .Params.eyebrow | default "// 轨迹" }}</span>
+    <h1 class="list-title">{{ .Title }}</h1>
+  </header>
+
+  {{/* 轨迹页支持一个或两个时间线:
+       - 正面固定为 timeline(data/timeline.yaml)
+       - 背面为可选的第二个时间线,本主题特化为 awards 战绩(data/awards.yaml)
+       只有一个时间线时直接平铺、无胶囊切换;两个都有时才套翻转壳(带胶囊)。 */}}
+  {{ $entries := slice }}
+  {{ with hugo.Data.timeline }}{{ with .entries }}{{ $entries = . }}{{ end }}{{ end }}
+  {{ $awards := slice }}
+  {{ with hugo.Data.awards }}{{ with .awards }}{{ $awards = . }}{{ end }}{{ end }}
+
+  {{ $hasTimeline := gt (len $entries) 0 }}
+  {{ $hasAwards := gt (len $awards) 0 }}
+
+  {{ if and $hasTimeline $hasAwards }}
+    {{/* 两个时间线:翻转壳 + 顶部胶囊切换 */}}
+    {{ $front := partial "timeline-body.html" (dict "entries" $entries "ctx" .) }}
+    {{ $back := partial "awards-body.html" (dict "awards" $awards) }}
+    {{ partial "flip.html" (dict
+        "front" $front
+        "back" $back
+        "frontLabel" "足迹 / timeline"
+        "backLabel" "战绩 / awards"
+    ) }}
+  {{ else if $hasTimeline }}
+    {{/* 只有一个时间线:平铺,无胶囊 */}}
+    {{ partial "timeline-body.html" (dict "entries" $entries "ctx" .) }}
+  {{ else if $hasAwards }}
+    {{/* 只填了 awards:同样平铺,无胶囊 */}}
+    {{ partial "awards-body.html" (dict "awards" $awards) }}
+  {{ end }}
+</div>
+{{ end }}
+
+{{ define "styles" }}
+{{ $timeline := resources.Get "css/timeline.css" }}
+{{ $flip := resources.Get "css/flip.css" }}
+{{ $awards := resources.Get "css/awards.css" }}
+<link rel="stylesheet" href="{{ $timeline.RelPermalink }}">
+<link rel="stylesheet" href="{{ $flip.RelPermalink }}">
+<link rel="stylesheet" href="{{ $awards.RelPermalink }}">
+{{ end }}

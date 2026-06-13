@@ -1,0 +1,24 @@
+{{- /* 通用翻转壳:正面/背面绕垂直中轴 3D 翻转。顶部分段胶囊开关(滑块位置=当前面)。
+     接收 dict:
+       front      = 正面 HTML(预渲染,如 partial 返回值)   必填
+       back       = 背面 HTML                              必填
+       frontLabel = 正面段文字(默认 "正面")                可选
+       backLabel  = 背面段文字(默认 "背面")                可选
+     高度由 flip.js 用 ResizeObserver 实时同步;支持一页多实例(按 .flip-scene 遍历)。
+     样式见 css/flip.css,脚本见 js/flip.js(均需页面 styles/scripts 引入)。 */ -}}
+{{- $front := .front -}}
+{{- $back := .back -}}
+{{- $frontLabel := .frontLabel | default "正面" -}}
+{{- $backLabel := .backLabel | default "背面" -}}
+<div class="flip-scene">
+  <div class="flip-switch" role="tablist" aria-label="视图切换">
+    <span class="flip-seg-thumb" aria-hidden="true"></span>
+    <button type="button" class="flip-seg flip-seg-front" data-face="front" role="tab" aria-selected="true">{{ $frontLabel }}</button>
+    <button type="button" class="flip-seg flip-seg-back" data-face="back" role="tab" aria-selected="false">{{ $backLabel }}</button>
+  </div>
+
+  <div class="flip-card">
+    <div class="flip-front">{{ $front | safeHTML }}</div>
+    <div class="flip-back">{{ $back | safeHTML }}</div>
+  </div>
+</div>

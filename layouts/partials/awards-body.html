@@ -1,0 +1,25 @@
+{{- /* 战绩 awards 时间线主体。接收 dict:
+       awards = 扁平获奖列表(如 hugo.Data.awards.awards),每条含 time(YYYY-MM)/rank/level/event/note
+     复用 timeline 的 .tl-* 轴布局,叠加 .tl-aw-* 差异化(配色 + 名次徽章)。
+     排序:按 time 字符串降序(YYYY-MM 定长,字符串序=时间序),最近在前。
+     专属样式见 css/awards.css。 */ -}}
+{{- $awards := .awards -}}
+{{- $sorted := sort $awards "time" "desc" -}}
+<div class="tl-container tl-awards">
+  {{ $i := 0 }}
+  {{ range $sorted }}
+  {{ $side := cond (eq (mod $i 2) 0) "tl-left" "tl-right" }}
+  <div class="tl-entry tl-aw-entry {{ $side }}" data-level="{{ .level }}">
+  {{ $i = add $i 1 }}
+    <div class="tl-marker tl-aw-marker tl-aw-{{ .level }}"><span class="tl-dot tl-aw-dot"></span></div>
+    <div class="tl-content">
+      <time class="tl-date tl-aw-year">{{ .time }}</time>
+      <h3 class="tl-title tl-aw-event">{{ .event }}</h3>
+      {{ with .note }}<p class="tl-text tl-aw-note">{{ . }}</p>{{ end }}
+      <div class="tl-entry-tags">
+        <span class="tl-aw-rank tl-aw-rank-{{ .level }}">{{ .rank }}</span>
+      </div>
+    </div>
+  </div>
+  {{ end }}
+</div>

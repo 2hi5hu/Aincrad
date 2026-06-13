@@ -1,0 +1,11 @@
+name = "Aincrad"
+license = "MIT"
+licenselink = "https://github.com/2hi5hu/Aincrad/blob/main/LICENSE"
+homepage = "https://github.com/2hi5hu/Aincrad"
+description = "A dual-scene Hugo theme with day/night atmospheres, particle effects, and a terminal aesthetic"
+tags = ["blog", "responsive", "dark-mode", "light-mode", "particles"]
+min_version = "0.162.0"
+
+[author]
+  name = "2hi5hu"
+  homepage = "https://github.com/2hi5hu"

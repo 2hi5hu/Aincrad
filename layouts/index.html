@@ -1,0 +1,79 @@
+{{ define "main" }}
+{{ partial "intro-overlay.html" . }}
+{{- $name := .Params.heroName | default .Site.Params.heroName | default .Site.Params.author | default "Author" -}}
+{{- $eyebrow := .Params.heroEyebrow | default .Site.Params.heroEyebrow | default "// welcome" -}}
+{{- $tagline := .Params.bio | default .Params.heroTagline | default .Site.Params.heroTagline | default "A brief description about yourself goes here. Replace this placeholder with your own introduction." -}}
+
+{{/* Post pools: all posts in /posts section, split by `pinned` frontmatter */}}
+{{ $allPosts := where .Site.RegularPages "Section" "posts" }}
+{{ $pinned := first (.Site.Params.pinnedMax | default 3) (where $allPosts "Params.pinned" true) }}
+{{ $recent := first (.Site.Params.recentPostCount | default 5) (where $allPosts "Params.pinned" "!=" true) }}
+
+<section class="home-hero" aria-label="Hero">
+  <div class="home-hero-inner">
+    {{ with .Site.Params.avatar }}
+    <div class="hero-avatar" data-reveal>
+      <img src="{{ . | relURL }}" alt="{{ $name }}" loading="eager">
+    </div>
+    {{ end }}
+    <h1 class="hero-name" data-reveal data-reveal-delay="80">{{ $name }}</h1>
+    <p class="hero-tagline" data-reveal data-reveal-delay="200">{{ $tagline | markdownify }}</p>
+    <div class="hero-actions" data-reveal data-reveal-delay="280">
+      {{ with .Site.Params.github }}<a href="{{ . }}" class="hero-action" target="_blank" rel="noopener">GitHub <span class="hero-action-arrow">→</span></a>{{ end }}
+      {{ with .Site.Params.bilibili }}<a href="{{ . }}" class="hero-action" target="_blank" rel="noopener">Bilibili <span class="hero-action-arrow">→</span></a>{{ end }}
+      {{ with .Site.Params.steam }}<a href="{{ . }}" class="hero-action" target="_blank" rel="noopener">Steam <span class="hero-action-arrow">→</span></a>{{ end }}
+      {{ with .Site.Params.qq }}<a href="{{ . }}" class="hero-action" target="_blank" rel="noopener">QQ <span class="hero-action-arrow">→</span></a>{{ end }}
+      {{ with .Site.Params.x }}<a href="{{ . }}" class="hero-action" target="_blank" rel="noopener">X <span class="hero-action-arrow">→</span></a>{{ end }}
+      {{ with .Site.Params.twitter }}<a href="{{ . }}" class="hero-action" target="_blank" rel="noopener">Twitter <span class="hero-action-arrow">→</span></a>{{ end }}
+      {{ with .Site.Params.email }}<a href="{{ . }}" class="hero-action">Email <span class="hero-action-arrow">→</span></a>{{ end }}
+      <a href='{{ "index.xml" | relURL }}' class="hero-action" target="_blank" rel="noopener">RSS <span class="hero-action-arrow">→</span></a>
+    </div>
+  </div>
+
+  {{ partial "pinned-list.html" (dict "pinned" $pinned "eyebrow" (.Site.Params.pinnedEyebrow | default "// pinned") "delayBase" 420) }}
+
+  <a class="hero-scroll-cue" href="#home-recent" aria-label="Scroll down">
+    <span class="hero-scroll-label">{{ .Site.Params.heroScrollLabel | default "scroll" }}</span>
+    <span class="hero-scroll-line" aria-hidden="true"></span>
+  </a>
+</section>
+
+{{ if $recent }}
+<section class="home-recent" id="home-recent" data-reveal>
+  <div class="container">
+    <header class="section-head">
+      <span class="section-eyebrow">{{ .Site.Params.recentEyebrow | default "// latest" }}</span>
+      <h2 class="section-title">{{ .Site.Params.recentTitle | default "Recent" }}</h2>
+    </header>
+    <ul class="post-list">
+      {{ range $i, $p := $recent }}
+      <li class="post-item" data-reveal data-reveal-delay="{{ mul $i 60 }}">
+        <a href="{{ .RelPermalink }}" class="post-item-link">
+          <time class="post-item-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>
+          <span class="post-item-main">
+            <span class="post-item-title">{{ .Title }}</span>
+            {{ with .Params.tags }}
+            <span class="post-item-tags" aria-hidden="true">
+              {{ range first 3 . }}<span class="chip">{{ . }}</span>{{ end }}
+            </span>
+            {{ end }}
+          </span>
+          <span class="post-item-meta">
+            <span class="post-item-arrow" aria-hidden="true">→</span>
+          </span>
+        </a>
+      </li>
+      {{ end }}
+    </ul>
+    <a href="{{ "posts/" | relURL }}" class="section-more" data-reveal>
+      {{ .Site.Params.recentMoreText | default "All posts" }} <span aria-hidden="true">→</span>
+    </a>
+  </div>
+</section>
+{{ end }}
+{{ end }}
+
+{{ define "styles" }}
+{{ $home := resources.Get "css/home.css" }}
+<link rel="stylesheet" href="{{ $home.RelPermalink }}">
+{{ end }}

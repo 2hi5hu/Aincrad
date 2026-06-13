@@ -1,0 +1,177 @@
+/*
+  intro-overlay — first-load splash overlay (SAO-inspired).
+  Rendered by layouts/partials/intro-overlay.html, controlled per-page
+  via .Params.intro frontmatter. Color palette is intentionally neutral
+  (black/white) so it does not clash with the theme accent system.
+*/
+
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono, "JetBrains Mono", "SF Mono", "Cascadia Code", Consolas, monospace);
+  /* --intro-end set inline by the partial based on frontmatter line count */
+  animation: intro-overlay-out 0.56s ease var(--intro-end, 3.08s) forwards;
+}
+.intro-overlay.is-gone {
+  animation: intro-overlay-out 0.32s ease forwards;
+}
+/* Cooldown skip: hide instantly with no animation, element takes no space */
+.intro-overlay.is-skip {
+  display: none;
+}
+@keyframes intro-overlay-out {
+  to { opacity: 0; visibility: hidden; pointer-events: none; }
+}
+
+.intro-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.intro-inner {
+  /* width follows the widest child (welcome line); divider matches it */
+  width: max-content;
+  max-width: min(720px, 90vw);
+  text-align: center;
+}
+
+.intro-welcome {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.5rem, 4.5vw, 3rem);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #fff;
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.55);
+  opacity: 0;
+  transform: scale(0.85);
+  animation: intro-welcome-in 0.49s ease 0.07s forwards;
+  white-space: nowrap;
+}
+@keyframes intro-welcome-in {
+  to { opacity: 1; transform: scale(1); }
+}
+
+.intro-divider {
+  height: 10px;
+  width: 0;
+  margin: 0 auto 1.5rem;
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 0 18px rgba(255, 255, 255, 0.55);
+  animation: intro-divider-sweep 0.35s ease 0.49s forwards;
+}
+@keyframes intro-divider-sweep {
+  to { width: 100%; }
+}
+
+.intro-msg {
+  /* fixed narrow width, independent of welcome length */
+  width: 380px;
+  max-width: 90vw;
+  margin-top: 0.35rem;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 4px;
+  background: rgba(220, 224, 230, 0.18);
+  text-align: left;
+  opacity: 0;
+  transform: translateY(8px);
+  animation: intro-msg-in 0.35s ease 0.7s forwards;
+  box-shadow: 0 0 24px rgba(255, 255, 255, 0.1), inset 0 0 0 1px rgba(0, 0, 0, 0.35);
+}
+@keyframes intro-msg-in {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.intro-msg-head {
+  background: rgba(255, 255, 255, 0.85);
+  color: #000;
+  font-size: 0.74rem;
+  letter-spacing: 0.4em;
+  padding: 0.45rem 1rem;
+  font-weight: 600;
+  text-align: center;
+  border-radius: 3px 3px 0 0;
+}
+
+.intro-msg-body {
+  padding: 1.1rem 1.2rem 1.2rem;
+}
+
+.intro-msg-body p {
+  margin: 0 0 0.4rem;
+  font-size: 0.92rem;
+  letter-spacing: 0.05em;
+  color: #fff;
+  opacity: 0;
+  animation: intro-line-in 0.28s ease forwards;
+  /* per-line animation-delay set inline by the partial */
+  white-space: normal;
+  word-break: break-word;
+}
+.intro-msg-body p:last-child { margin-bottom: 0; }
+@keyframes intro-line-in {
+  to { opacity: 1; }
+}
+
+.intro-msg-sign {
+  margin-top: 0.8rem !important;
+  font-size: 0.78rem !important;
+  text-align: right;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+.intro-skip {
+  position: absolute;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 0.5em 1.2em;
+  font: inherit;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+  opacity: 0;
+  animation: intro-line-in 0.28s ease 0.63s forwards;
+}
+.intro-skip:hover {
+  color: #fff;
+  border-color: #fff;
+}
+
+/* === Mobile: prevent welcome text overflow (≤480px) ===
+   `white-space: nowrap` on the welcome heading can overflow narrow screens
+   when the text is long. Allow wrapping and shrink the message box to fit. */
+@media (max-width: 480px) {
+  .intro-welcome {
+    white-space: normal;
+    word-break: break-word;
+  }
+
+  .intro-msg {
+    width: calc(100vw - 3rem);
+    max-width: calc(100vw - 3rem);
+  }
+}
+
+/* === Reduced motion: skip all keyframe animations === */
+@media (prefers-reduced-motion: reduce) {
+  .intro-overlay { animation: none; }
+  .intro-welcome { animation: none; opacity: 1; transform: none; }
+  .intro-divider { animation: none; width: 100%; }
+  .intro-msg     { animation: none; opacity: 1; transform: none; }
+  .intro-msg-body p { animation: none; opacity: 1; }
+  .intro-skip    { animation: none; opacity: 1; }
+}

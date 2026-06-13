@@ -1,0 +1,430 @@
+/* === Site Header — glass / scrolled-shrink ===
+   header sticks to top, backdrop-blurs the content beneath it,
+   and shrinks (height + padding) once `.is-scrolled` is added by JS. */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: color-mix(in srgb, var(--bg) 55%, transparent);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-bottom: 1px solid var(--line);
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.site-header.is-scrolled {
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  box-shadow: 0 1px 0 var(--line), 0 12px 32px -20px var(--neon-glow);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.4rem;
+  height: 64px;
+  max-width: var(--header-width, 1000px);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  transition: height 0.25s ease;
+}
+
+.site-header.is-scrolled .header-inner { height: 52px; }
+
+/* === Brand / logo on the left === */
+.site-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  font-size: 1rem;
+  color: var(--text);
+  text-decoration: none;
+  line-height: 1;
+}
+.site-brand:hover { color: var(--text); text-shadow: 0 0 14px var(--neon-glow); }
+.site-brand .brand-dot {
+  display: inline-block;
+  width: 8px; height: 8px;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 12px var(--neon-glow);
+  transform: translateY(-1px);
+}
+
+/* Terminal cursor blinking after the brand name — sits flush against the
+   brand text (negative margin cancels the flex gap) and is vertically
+   centered with the mono cap height */
+.brand-cursor {
+  display: inline-block;
+  width: 0.5em;
+  height: 1em;
+  margin-left: calc(0.1em - 0.5rem);
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--neon-glow);
+  animation: brand-blink 1.1s steps(1) infinite;
+}
+
+@keyframes brand-blink {
+  0%, 50% { opacity: 1; }
+  50.01%, 100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-cursor { animation: none; opacity: 1; }
+}
+
+/* === Nav links — slide-in neon underline === */
+.site-nav {
+  display: flex;
+  gap: 1.4rem;
+  margin-left: auto;
+}
+
+.nav-link {
+  position: relative;
+  font-family: var(--font-body);
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--mid);
+  letter-spacing: 0.01em;
+  padding: 0.25em 0;
+  transition: color 0.2s ease;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: -2px;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  box-shadow: 0 0 10px var(--neon-glow);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link:hover { color: var(--text); }
+.nav-link:hover::after,
+.nav-link.is-active::after { transform: scaleX(1); }
+
+.nav-link.is-active { color: var(--text); }
+
+/* === Header action buttons (search, scene, picker, ...) === */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.search-btn,
+.travelling-btn,
+.scene-toggle,
+.particle-picker-btn,
+.music-btn {
+  background: color-mix(in srgb, var(--surface-1) 70%, transparent);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 7px;
+  cursor: pointer;
+  color: var(--mid);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+  line-height: 0;
+}
+
+.search-btn:hover,
+.travelling-btn:hover,
+.scene-toggle:hover,
+.particle-picker-btn:hover,
+.music-btn:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--neon-glow), 0 0 18px -2px var(--neon-glow);
+}
+
+/* === Music player === */
+.music-btn.is-playing {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 60%, transparent);
+  box-shadow: 0 0 0 1px var(--neon-glow), 0 0 18px -2px var(--neon-glow);
+}
+
+.music-btn.is-playing svg {
+  animation: music-float 1.8s ease-in-out infinite;
+}
+
+@keyframes music-float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-2px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .music-btn.is-playing svg { animation: none; }
+}
+
+/* === Particle picker dropdown === */
+.particle-picker { position: relative; display: flex; }
+
+.particle-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  background: color-mix(in srgb, var(--surface-1) 92%, transparent);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 4px;
+  min-width: 120px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-4px);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease,
+    background-color 0.3s ease,
+    border-color 0.3s ease;
+  box-shadow: 0 12px 36px -10px rgba(0, 0, 0, 0.45),
+              0 0 0 1px var(--line);
+}
+
+.particle-dropdown::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 0;
+  right: 0;
+  height: 8px;
+}
+
+.particle-picker:hover .particle-dropdown {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.particle-option {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  width: 100%;
+  padding: 7px 11px;
+  background: none;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-family: var(--font-body);
+  color: var(--mid);
+  transition: background-color 0.15s ease, color 0.15s ease;
+  line-height: 1;
+}
+
+.particle-option:hover {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--text);
+}
+
+.particle-option.active {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+[data-scene="sunny"] .icon-sun { display: block; }
+[data-scene="sunny"] .icon-night { display: none; }
+[data-scene="night"] .icon-sun { display: none; }
+[data-scene="night"] .icon-night { display: block; }
+
+/* === Search Overlay === */
+.search-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0);
+  backdrop-filter: blur(0px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 15vh;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, background 0.3s ease, backdrop-filter 0.3s ease;
+}
+
+.search-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(8px);
+}
+
+.search-container {
+  width: 100%;
+  max-width: 620px;
+  margin: 0 1rem;
+  background: var(--surface-1);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.45),
+    0 0 0 1px var(--neon-glow);
+  transform: scale(0.96) translateY(-12px);
+  opacity: 0;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+              opacity 0.25s ease,
+              background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.search-overlay.open .search-container {
+  transform: scale(1) translateY(0);
+  opacity: 1;
+}
+
+.search-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.9rem 1.1rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--mid);
+  transition: border-color 0.3s ease;
+}
+
+.search-input {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  font-size: 0.95rem;
+  color: var(--text);
+  font-family: var(--font-mono);
+}
+
+.search-prompt {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-shadow: 0 0 10px var(--neon-glow);
+  line-height: 1;
+  user-select: none;
+}
+
+.search-input::placeholder { color: var(--mid); }
+
+.search-kbd {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 0.18em 0.5em;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--mid);
+  line-height: 1;
+}
+
+.search-results {
+  max-height: 50vh;
+  overflow-y: auto;
+}
+
+.search-result-item {
+  display: block;
+  padding: 0.75rem 1.1rem;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+  transition: background-color 0.15s ease, padding 0.15s ease;
+}
+
+.search-result-item:hover {
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  padding-left: 1.5rem;
+}
+
+.search-result-item:last-child {
+  border-bottom: none;
+}
+
+.search-result-title {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  color: var(--text);
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+}
+
+.search-result-meta {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--mid);
+  letter-spacing: 0.02em;
+}
+
+.search-result-snippet {
+  font-size: 0.82rem;
+  color: var(--mid);
+  margin-top: 0.25rem;
+  line-height: 1.5;
+}
+
+.search-empty {
+  padding: 2rem 1rem;
+  text-align: center;
+  color: var(--mid);
+  font-size: 0.88rem;
+}
+
+/* === Mobile: scrollable nav (≤720px) ===
+   Keep single-row layout; nav becomes a horizontally scrollable strip
+   rather than wrapping or overflowing — no JS or hamburger needed. */
+@media (max-width: 720px) {
+  .header-inner {
+    justify-content: flex-start;
+    gap: 0.5rem;
+    padding: 0 1rem;
+  }
+
+  .site-nav {
+    flex: 1;
+    min-width: 0;
+    margin-left: 0;
+    gap: 0.8rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .site-nav::-webkit-scrollbar { display: none; }
+
+  .nav-link {
+    white-space: nowrap;
+    flex-shrink: 0;
+    font-size: 0.8rem;
+  }
+}
+
+/* === Very small screens (≤480px) === */
+@media (max-width: 480px) {
+  .header-inner {
+    padding: 0 0.8rem;
+    gap: 0.4rem;
+  }
+
+  /* Particle picker is non-essential on very small viewports */
+  .particle-picker { display: none; }
+
+  /* Give search container breathing room */
+  .search-container { margin: 0 0.75rem; }
+}

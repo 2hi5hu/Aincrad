@@ -1,0 +1,65 @@
+{{/*
+  related-posts partial — picks up to N posts that share the most tags with the
+  current page. Ties broken by date desc. Hides itself when there are no tags
+  on the current page or no matches found.
+
+  Usage:
+    {{ partial "related-posts.html" . }}
+
+  Site params (optional):
+    relatedPostsMax    : int    - default 3
+    relatedEyebrow     : string - default "// related"
+    relatedTitle       : string - default "Related"
+*/}}
+{{ $page := . }}
+{{ $tags := $page.Params.tags | default slice }}
+{{ if $tags }}
+  {{ $max := .Site.Params.relatedPostsMax | default 3 }}
+  {{ $candidates := where (where .Site.RegularPages "Section" "posts") "Permalink" "ne" $page.Permalink }}
+
+  {{/* Build a scored list: count of overlapping tags. */}}
+  {{ $scored := slice }}
+  {{ range $candidates }}
+    {{ $other := . }}
+    {{ $otherTags := $other.Params.tags | default slice }}
+    {{ $hits := 0 }}
+    {{ range $tags }}
+      {{ $tag := . }}
+      {{ if in $otherTags $tag }}{{ $hits = add $hits 1 }}{{ end }}
+    {{ end }}
+    {{ if gt $hits 0 }}
+      {{ $scored = $scored | append (dict "page" $other "score" $hits "date" $other.Date.Unix) }}
+    {{ end }}
+  {{ end }}
+
+  {{/* Sort by date desc first (secondary key), then score desc (primary key) */}}
+  {{ $scored = sort $scored "date" "desc" }}
+  {{ $scored = sort $scored "score" "desc" }}
+  {{ $picked := first $max $scored }}
+
+  {{ if $picked }}
+  <section class="related-posts" data-reveal>
+    <header class="related-posts-head">
+      <span class="section-eyebrow">{{ .Site.Params.relatedEyebrow | default "// related" }}</span>
+      <h2 class="related-posts-title">{{ .Site.Params.relatedTitle | default "Related" }}</h2>
+    </header>
+    <ul class="related-posts-list">
+      {{ range $i, $entry := $picked }}
+      {{ $p := $entry.page }}
+      <li class="related-post" data-reveal data-reveal-delay="{{ mul $i 60 }}">
+        <a href="{{ $p.RelPermalink }}" class="related-post-link">
+          <time class="related-post-date" datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "2006.01.02" }}</time>
+          <span class="related-post-title">{{ $p.Title }}</span>
+          {{ with $p.Params.tags }}
+          <span class="related-post-tags" aria-hidden="true">
+            {{ range first 3 . }}<span class="chip">{{ . }}</span>{{ end }}
+          </span>
+          {{ end }}
+          <span class="related-post-arrow" aria-hidden="true">→</span>
+        </a>
+      </li>
+      {{ end }}
+    </ul>
+  </section>
+  {{ end }}
+{{ end }}

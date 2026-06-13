@@ -1,0 +1,25 @@
+/* === Scroll-reveal base ===
+   `[data-reveal]` 在 reveal.js 进入视口后获得 `.is-revealed`,触发淡入。
+   独立 CSS 模块,所有用 data-reveal 的页面均依赖此文件。
+   原本散在 home.css,2026-06-13 模块化拆出。 */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+[data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    transition: none;
+    opacity: 1;
+    transform: none;
+  }
+}
