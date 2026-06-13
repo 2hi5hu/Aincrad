@@ -5,7 +5,7 @@
 {{- $desc := .Description | default (.Summary | plainify | truncate 160) | default .Site.Params.description -}}
 {{- $ogTitle := cond .IsHome .Site.Title (.Title | default .Site.Title) -}}
 {{- $ogImage := "" -}}
-{{- if .Params.cover -}}{{- $ogImage = .Params.cover | absURL -}}{{- else if .Site.Params.defaultOGImage -}}{{- $ogImage = .Site.Params.defaultOGImage | absURL -}}{{- end -}}
+{{- if .Params.cover -}}{{- $ogImage = .Params.cover | strings.TrimPrefix "/" | absURL -}}{{- else if .Site.Params.defaultOGImage -}}{{- $ogImage = .Site.Params.defaultOGImage | strings.TrimPrefix "/" | absURL -}}{{- end -}}
 
 <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} — {{ .Site.Title }}{{ end }}</title>
 <meta name="description" content="{{ $desc }}">
@@ -15,12 +15,12 @@
 {{- $ext := path.Ext . -}}
 {{- $type := "image/x-icon" -}}
 {{- if eq $ext ".png" }}{{ $type = "image/png" }}{{ else if eq $ext ".svg" }}{{ $type = "image/svg+xml" }}{{ else if (or (eq $ext ".jpg") (eq $ext ".jpeg")) }}{{ $type = "image/jpeg" }}{{ end -}}
-<link rel="icon" type="{{ $type }}" href="{{ . | relURL }}">
-<link rel="shortcut icon" type="{{ $type }}" href="{{ . | relURL }}">
+<link rel="icon" type="{{ $type }}" href="{{ . | strings.TrimPrefix "/" | relURL }}">
+<link rel="shortcut icon" type="{{ $type }}" href="{{ . | strings.TrimPrefix "/" | relURL }}">
 {{- with $.Site.Params.appleTouchIcon }}
-<link rel="apple-touch-icon" href="{{ . | relURL }}">
+<link rel="apple-touch-icon" href="{{ . | strings.TrimPrefix "/" | relURL }}">
 {{- else }}
-<link rel="apple-touch-icon" href="{{ $.Site.Params.favicon | relURL }}">
+<link rel="apple-touch-icon" href="{{ $.Site.Params.favicon | strings.TrimPrefix "/" | relURL }}">
 {{- end }}
 {{- end }}
 <link rel="canonical" href="{{ .Permalink }}">
@@ -117,13 +117,13 @@
 
 {{- with .Site.Params.sunnyBgImage }}
 <style>
-[data-scene="sunny"] { --sunny-bg-image: url('{{ . | relURL }}'); }
+[data-scene="sunny"] { --sunny-bg-image: url('{{ . | strings.TrimPrefix "/" | relURL }}'); }
 </style>
 {{- end }}
 
 {{- with .Site.Params.nightBgImage }}
 <style>
-[data-scene="night"] { --night-bg-image: url('{{ . | relURL }}'); }
+[data-scene="night"] { --night-bg-image: url('{{ . | strings.TrimPrefix "/" | relURL }}'); }
 </style>
 {{- end }}
 

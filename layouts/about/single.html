@@ -17,7 +17,7 @@
     </div>
     <div class="abt-body">
       {{ with .Site.Params.avatar }}
-      <div class="abt-avatar"><img src="{{ . | relURL }}" alt="{{ $.Title }}" loading="eager"></div>
+      <div class="abt-avatar"><img src="{{ . | strings.TrimPrefix "/" | relURL }}" alt="{{ $.Title }}" loading="eager"></div>
       {{ end }}
       <p class="abt-line"><span class="abt-p">{{ $user }}</span><span class="abt-c">:</span><span class="abt-pa">~</span><span class="abt-c">$</span> <span class="abt-typed" data-cmd="cat {{ $file }}"></span><span class="abt-cur">▋</span></p>
 

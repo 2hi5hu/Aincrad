@@ -17,7 +17,7 @@
             {{ else }}
               {{ $isActive = hasPrefix (printf "%s" $.RelPermalink) .url }}
             {{ end }}
-      <a href="{{ .url | relURL }}" class="nav-link{{ if $isActive }} is-active{{ end }}">{{ .name }}</a>
+      <a href="{{ .url | strings.TrimPrefix "/" | relURL }}" class="nav-link{{ if $isActive }} is-active{{ end }}">{{ .name }}</a>
           {{ end }}
         {{ end }}
       {{ else }}

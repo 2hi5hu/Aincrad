@@ -35,7 +35,7 @@
     encryptBtn: {{ .Site.Params.encryptBtn | default "Unlock" }},
     encryptError: {{ .Site.Params.encryptError | default "Wrong password" }},
     encryptPlaceholder: {{ .Site.Params.encryptPlaceholder | default "Password" }},
-    musicFile: {{ with .Site.Params.musicFile }}{{ . | relURL }}{{ else }}null{{ end }},
+    musicFile: {{ with .Site.Params.musicFile }}{{ . | strings.TrimPrefix "/" | relURL }}{{ else }}null{{ end }},
     musicVolume: {{ .Site.Params.musicVolume | default 0.6 }}
   };
   </script>

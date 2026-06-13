@@ -13,7 +13,7 @@
   <div class="home-hero-inner">
     {{ with .Site.Params.avatar }}
     <div class="hero-avatar" data-reveal>
-      <img src="{{ . | relURL }}" alt="{{ $name }}" loading="eager">
+      <img src="{{ .  | strings.TrimPrefix "/" | relURL }}" alt="{{ $name }}" loading="eager">
     </div>
     {{ end }}
     <h1 class="hero-name" data-reveal data-reveal-delay="80">{{ $name }}</h1>
